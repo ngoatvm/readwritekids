@@ -1,0 +1,2664 @@
+{
+  "id": "readwrite-kids-en-za",
+  "version": "1.0.0-draft",
+  "language": "en-ZA",
+  "reviewStatus": "DRAFT - pending qualified literacy specialist review",
+  "sourceNotes": "Letter-sound sequence follows the widely used synthetic phonics order (sets of a s t p i n / m d g o c k / e u r h b f l / j v w x y z), then digraphs. Adjust after specialist review against CAPS Grade R and Grade 1 home-language requirements. Phonemes are given in IPA for general South African English; vowel quality varies by accent and needs specialist confirmation.",
+  "futureLanguages": "Each skill carries a language-neutral id. Other African languages add their own letter-sound and decoding skills in separate maps and share the strand structure.",
+  "strands": [
+    {
+      "id": "print-concepts",
+      "title": "Print concepts",
+      "description": "How books and print work: direction, words, letters, spaces."
+    },
+    {
+      "id": "phonological-awareness",
+      "title": "Phonological awareness",
+      "description": "Hearing and playing with sounds in spoken language, without letters."
+    },
+    {
+      "id": "alphabet-knowledge",
+      "title": "Alphabet knowledge",
+      "description": "Recognising upper and lower case letters."
+    },
+    {
+      "id": "letter-sounds",
+      "title": "Letter sounds",
+      "description": "Linking letters and letter groups to the sounds they make."
+    },
+    {
+      "id": "blending-decoding",
+      "title": "Blending and decoding",
+      "description": "Sounding out and blending written words from taught letter-sound links."
+    },
+    {
+      "id": "tricky-words",
+      "title": "Tricky words",
+      "description": "Common words with parts that cannot be sounded out yet."
+    },
+    {
+      "id": "spelling",
+      "title": "Spelling",
+      "description": "Segmenting spoken words into sounds and choosing letters."
+    },
+    {
+      "id": "handwriting",
+      "title": "Handwriting",
+      "description": "Pencil control and letter formation."
+    },
+    {
+      "id": "vocabulary",
+      "title": "Vocabulary",
+      "description": "Understanding and using word meanings."
+    },
+    {
+      "id": "fluency",
+      "title": "Fluency",
+      "description": "Reading connected text accurately, at a steady pace, with expression."
+    },
+    {
+      "id": "comprehension",
+      "title": "Comprehension",
+      "description": "Understanding what is heard and read."
+    },
+    {
+      "id": "writing",
+      "title": "Writing and sentences",
+      "description": "Building sentences and writing for a purpose."
+    }
+  ],
+  "stages": [
+    {
+      "stage": 1,
+      "title": "Listening and print awareness",
+      "description": "Ages 3-5. Sound play, print concepts, pre-writing."
+    },
+    {
+      "stage": 2,
+      "title": "Letter set 1 and first blending",
+      "description": "Letters a s t p i n. Oral blending, first decodable words."
+    },
+    {
+      "stage": 3,
+      "title": "Letter set 2",
+      "description": "Letters m d g o c k. More CVC words, first tricky words."
+    },
+    {
+      "stage": 4,
+      "title": "Letter set 3",
+      "description": "Letters e u r h b f l. Decodable sentences."
+    },
+    {
+      "stage": 5,
+      "title": "Letter set 4 and first digraphs",
+      "description": "Letters j v w x y z, qu, sh ch th ng. Adjacent consonants."
+    },
+    {
+      "stage": 6,
+      "title": "Vowel digraphs and tricky words",
+      "description": "ai ee igh oa oo ar or ur ow oi ear air ure er. Fluency begins."
+    },
+    {
+      "stage": 7,
+      "title": "Split digraphs and alternative spellings",
+      "description": "Wider spelling choices. Inference and prediction."
+    },
+    {
+      "stage": 8,
+      "title": "Consolidation",
+      "description": "Fluency, comprehension and writing across longer texts."
+    }
+  ],
+  "adaptation": {
+    "rulesVersion": "1.0",
+    "minAccuracy": 0.8,
+    "maxHints": 2,
+    "reviewIntervalDays": [
+      1,
+      3,
+      7,
+      21
+    ],
+    "onSecure": "Advance the review stage by one and schedule the next review further out.",
+    "onDeveloping": "Reset the review stage to 0 and schedule a review for the next day with extra support (modelling, simpler choices, hints).",
+    "neverDo": [
+      "Diagnose learning difficulties",
+      "Use hidden or unexplained scoring",
+      "Penalise errors with lost points, lives or timers"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "letter-a",
+      "title": "Letter Aa",
+      "status": "prototype",
+      "objective": "Recognises capital A and small a, knows the letter makes the sound /æ/ (as in apple), and forms both letters.",
+      "prerequisites": [],
+      "exampleWord": {
+        "word": "apple",
+        "initialSound": "/æ/"
+      },
+      "steps": [
+        {
+          "id": "welcome",
+          "evidenceSkills": []
+        },
+        {
+          "id": "meet",
+          "evidenceSkills": []
+        },
+        {
+          "id": "hear",
+          "evidenceSkills": []
+        },
+        {
+          "id": "identify",
+          "evidenceSkills": [
+            "letter-recognition-A"
+          ]
+        },
+        {
+          "id": "trace",
+          "evidenceSkills": [
+            "letter-formation-A"
+          ]
+        },
+        {
+          "id": "word",
+          "evidenceSkills": [
+            "letter-sound-a"
+          ]
+        },
+        {
+          "id": "play",
+          "evidenceSkills": [
+            "letter-recognition-A"
+          ]
+        }
+      ],
+      "completionCriteria": {
+        "minAccuracy": 0.8,
+        "maxHints": 2,
+        "note": "Per skill, in one session. Listening-only steps give no evidence."
+      }
+    }
+  ],
+  "skills": [
+    {
+      "id": "pc-book-orientation",
+      "strand": "print-concepts",
+      "stage": 1,
+      "title": "Handle a book",
+      "description": "Holds a book the right way up and turns pages one at a time.",
+      "prerequisites": [],
+      "ageBand": "3-4",
+      "status": "planned"
+    },
+    {
+      "id": "pc-direction",
+      "strand": "print-concepts",
+      "stage": 1,
+      "title": "Follow print direction",
+      "description": "Shows that print is read left to right and top to bottom.",
+      "prerequisites": [
+        "pc-book-orientation"
+      ],
+      "ageBand": "3-4",
+      "status": "planned"
+    },
+    {
+      "id": "pc-word-letter",
+      "strand": "print-concepts",
+      "stage": 1,
+      "title": "Tell a letter from a word",
+      "description": "Points to a single letter and to a whole word, and finds a space between words.",
+      "prerequisites": [
+        "pc-direction"
+      ],
+      "ageBand": "5-6",
+      "status": "planned"
+    },
+    {
+      "id": "pa-listen-sounds",
+      "strand": "phonological-awareness",
+      "stage": 1,
+      "title": "Listen and tell sounds apart",
+      "description": "Tells environmental and instrument sounds apart.",
+      "prerequisites": [],
+      "ageBand": "3-4",
+      "status": "planned"
+    },
+    {
+      "id": "pa-rhyme-recognise",
+      "strand": "phonological-awareness",
+      "stage": 1,
+      "title": "Hear rhymes",
+      "description": "Says whether two spoken words rhyme.",
+      "prerequisites": [
+        "pa-listen-sounds"
+      ],
+      "ageBand": "3-4",
+      "status": "planned"
+    },
+    {
+      "id": "pa-rhyme-produce",
+      "strand": "phonological-awareness",
+      "stage": 1,
+      "title": "Make rhymes",
+      "description": "Offers a word that rhymes with a spoken word.",
+      "prerequisites": [
+        "pa-rhyme-recognise"
+      ],
+      "ageBand": "5-6",
+      "status": "planned"
+    },
+    {
+      "id": "pa-syllable-clap",
+      "strand": "phonological-awareness",
+      "stage": 1,
+      "title": "Clap syllables",
+      "description": "Claps the syllables in spoken words.",
+      "prerequisites": [
+        "pa-listen-sounds"
+      ],
+      "ageBand": "3-4",
+      "status": "planned"
+    },
+    {
+      "id": "pa-alliteration",
+      "strand": "phonological-awareness",
+      "stage": 1,
+      "title": "Hear the same first sound",
+      "description": "Picks out spoken words that start with the same sound.",
+      "prerequisites": [
+        "pa-syllable-clap"
+      ],
+      "ageBand": "5-6",
+      "status": "planned"
+    },
+    {
+      "id": "pa-initial-sound",
+      "strand": "phonological-awareness",
+      "stage": 1,
+      "title": "Say the first sound",
+      "description": "Says the first sound of a spoken word.",
+      "prerequisites": [
+        "pa-alliteration"
+      ],
+      "ageBand": "5-6",
+      "status": "planned"
+    },
+    {
+      "id": "hw-pre-writing-lines",
+      "strand": "handwriting",
+      "stage": 1,
+      "title": "Draw lines and curves",
+      "description": "Draws straight lines, circles, curves and zigzags with control.",
+      "prerequisites": [],
+      "ageBand": "3-4",
+      "status": "planned"
+    },
+    {
+      "id": "hw-pencil-grip",
+      "strand": "handwriting",
+      "stage": 1,
+      "title": "Hold a pencil",
+      "description": "Holds a pencil with a comfortable tripod grip.",
+      "prerequisites": [
+        "hw-pre-writing-lines"
+      ],
+      "ageBand": "3-4",
+      "status": "planned"
+    },
+    {
+      "id": "vo-everyday-words",
+      "strand": "vocabulary",
+      "stage": 1,
+      "title": "Name everyday things",
+      "description": "Names common objects, animals and actions in pictures.",
+      "prerequisites": [],
+      "ageBand": "3-4",
+      "status": "planned"
+    },
+    {
+      "id": "pa-final-sound",
+      "strand": "phonological-awareness",
+      "stage": 2,
+      "title": "Say the last sound",
+      "description": "Says the last sound of a spoken word.",
+      "prerequisites": [
+        "pa-initial-sound"
+      ],
+      "ageBand": "5-6",
+      "status": "planned"
+    },
+    {
+      "id": "pa-oral-blend",
+      "strand": "phonological-awareness",
+      "stage": 2,
+      "title": "Blend sounds into a word (spoken)",
+      "description": "Hears separate sounds (for example /s/ /u/ /n/) and says the word.",
+      "prerequisites": [
+        "pa-initial-sound"
+      ],
+      "ageBand": "5-6",
+      "status": "planned"
+    },
+    {
+      "id": "pa-oral-segment",
+      "strand": "phonological-awareness",
+      "stage": 3,
+      "title": "Break a word into sounds (spoken)",
+      "description": "Says the separate sounds in a spoken three-sound word.",
+      "prerequisites": [
+        "pa-oral-blend"
+      ],
+      "ageBand": "5-6",
+      "status": "planned"
+    },
+    {
+      "id": "letter-recognition-A",
+      "strand": "alphabet-knowledge",
+      "stage": 2,
+      "title": "Recognise A and a",
+      "description": "Finds and names capital A and small a among other letters.",
+      "prerequisites": [
+        "pa-initial-sound"
+      ],
+      "ageBand": "3-4",
+      "status": "prototype",
+      "set": 1,
+      "grapheme": "a"
+    },
+    {
+      "id": "letter-sound-a",
+      "strand": "letter-sounds",
+      "stage": 2,
+      "title": "Say the sound for a",
+      "description": "Says the sound /æ/ for the letter a and picks a picture that starts with it.",
+      "prerequisites": [
+        "letter-recognition-A"
+      ],
+      "ageBand": "3-4",
+      "status": "prototype",
+      "set": 1,
+      "grapheme": "a",
+      "phoneme": "/æ/"
+    },
+    {
+      "id": "letter-formation-A",
+      "strand": "handwriting",
+      "stage": 2,
+      "title": "Form A and a",
+      "description": "Writes capital A and small a with the correct starting point and stroke order.",
+      "prerequisites": [
+        "letter-recognition-A",
+        "hw-pencil-grip"
+      ],
+      "ageBand": "3-4",
+      "status": "prototype",
+      "set": 1,
+      "grapheme": "a"
+    },
+    {
+      "id": "letter-recognition-S",
+      "strand": "alphabet-knowledge",
+      "stage": 2,
+      "title": "Recognise S and s",
+      "description": "Finds and names capital S and small s among other letters.",
+      "prerequisites": [
+        "letter-recognition-A"
+      ],
+      "ageBand": "3-4",
+      "status": "planned",
+      "set": 1,
+      "grapheme": "s"
+    },
+    {
+      "id": "letter-sound-s",
+      "strand": "letter-sounds",
+      "stage": 2,
+      "title": "Say the sound for s",
+      "description": "Says the sound /s/ for the letter s and picks a picture that starts with it.",
+      "prerequisites": [
+        "letter-recognition-S",
+        "letter-sound-a"
+      ],
+      "ageBand": "3-4",
+      "status": "planned",
+      "set": 1,
+      "grapheme": "s",
+      "phoneme": "/s/"
+    },
+    {
+      "id": "letter-formation-S",
+      "strand": "handwriting",
+      "stage": 2,
+      "title": "Form S and s",
+      "description": "Writes capital S and small s with the correct starting point and stroke order.",
+      "prerequisites": [
+        "letter-recognition-S",
+        "hw-pencil-grip"
+      ],
+      "ageBand": "3-4",
+      "status": "planned",
+      "set": 1,
+      "grapheme": "s"
+    },
+    {
+      "id": "letter-recognition-T",
+      "strand": "alphabet-knowledge",
+      "stage": 2,
+      "title": "Recognise T and t",
+      "description": "Finds and names capital T and small t among other letters.",
+      "prerequisites": [
+        "letter-recognition-S"
+      ],
+      "ageBand": "3-4",
+      "status": "planned",
+      "set": 1,
+      "grapheme": "t"
+    },
+    {
+      "id": "letter-sound-t",
+      "strand": "letter-sounds",
+      "stage": 2,
+      "title": "Say the sound for t",
+      "description": "Says the sound /t/ for the letter t and picks a picture that starts with it.",
+      "prerequisites": [
+        "letter-recognition-T",
+        "letter-sound-s"
+      ],
+      "ageBand": "3-4",
+      "status": "planned",
+      "set": 1,
+      "grapheme": "t",
+      "phoneme": "/t/"
+    },
+    {
+      "id": "letter-formation-T",
+      "strand": "handwriting",
+      "stage": 2,
+      "title": "Form T and t",
+      "description": "Writes capital T and small t with the correct starting point and stroke order.",
+      "prerequisites": [
+        "letter-recognition-T",
+        "hw-pencil-grip"
+      ],
+      "ageBand": "3-4",
+      "status": "planned",
+      "set": 1,
+      "grapheme": "t"
+    },
+    {
+      "id": "letter-recognition-P",
+      "strand": "alphabet-knowledge",
+      "stage": 2,
+      "title": "Recognise P and p",
+      "description": "Finds and names capital P and small p among other letters.",
+      "prerequisites": [
+        "letter-recognition-T"
+      ],
+      "ageBand": "3-4",
+      "status": "planned",
+      "set": 1,
+      "grapheme": "p"
+    },
+    {
+      "id": "letter-sound-p",
+      "strand": "letter-sounds",
+      "stage": 2,
+      "title": "Say the sound for p",
+      "description": "Says the sound /p/ for the letter p and picks a picture that starts with it.",
+      "prerequisites": [
+        "letter-recognition-P",
+        "letter-sound-t"
+      ],
+      "ageBand": "3-4",
+      "status": "planned",
+      "set": 1,
+      "grapheme": "p",
+      "phoneme": "/p/"
+    },
+    {
+      "id": "letter-formation-P",
+      "strand": "handwriting",
+      "stage": 2,
+      "title": "Form P and p",
+      "description": "Writes capital P and small p with the correct starting point and stroke order.",
+      "prerequisites": [
+        "letter-recognition-P",
+        "hw-pencil-grip"
+      ],
+      "ageBand": "3-4",
+      "status": "planned",
+      "set": 1,
+      "grapheme": "p"
+    },
+    {
+      "id": "letter-recognition-I",
+      "strand": "alphabet-knowledge",
+      "stage": 2,
+      "title": "Recognise I and i",
+      "description": "Finds and names capital I and small i among other letters.",
+      "prerequisites": [
+        "letter-recognition-P"
+      ],
+      "ageBand": "3-4",
+      "status": "planned",
+      "set": 1,
+      "grapheme": "i"
+    },
+    {
+      "id": "letter-sound-i",
+      "strand": "letter-sounds",
+      "stage": 2,
+      "title": "Say the sound for i",
+      "description": "Says the sound /ɪ/ for the letter i and picks a picture that starts with it.",
+      "prerequisites": [
+        "letter-recognition-I",
+        "letter-sound-p"
+      ],
+      "ageBand": "3-4",
+      "status": "planned",
+      "set": 1,
+      "grapheme": "i",
+      "phoneme": "/ɪ/"
+    },
+    {
+      "id": "letter-formation-I",
+      "strand": "handwriting",
+      "stage": 2,
+      "title": "Form I and i",
+      "description": "Writes capital I and small i with the correct starting point and stroke order.",
+      "prerequisites": [
+        "letter-recognition-I",
+        "hw-pencil-grip"
+      ],
+      "ageBand": "3-4",
+      "status": "planned",
+      "set": 1,
+      "grapheme": "i"
+    },
+    {
+      "id": "letter-recognition-N",
+      "strand": "alphabet-knowledge",
+      "stage": 2,
+      "title": "Recognise N and n",
+      "description": "Finds and names capital N and small n among other letters.",
+      "prerequisites": [
+        "letter-recognition-I"
+      ],
+      "ageBand": "3-4",
+      "status": "planned",
+      "set": 1,
+      "grapheme": "n"
+    },
+    {
+      "id": "letter-sound-n",
+      "strand": "letter-sounds",
+      "stage": 2,
+      "title": "Say the sound for n",
+      "description": "Says the sound /n/ for the letter n and picks a picture that starts with it.",
+      "prerequisites": [
+        "letter-recognition-N",
+        "letter-sound-i"
+      ],
+      "ageBand": "3-4",
+      "status": "planned",
+      "set": 1,
+      "grapheme": "n",
+      "phoneme": "/n/"
+    },
+    {
+      "id": "letter-formation-N",
+      "strand": "handwriting",
+      "stage": 2,
+      "title": "Form N and n",
+      "description": "Writes capital N and small n with the correct starting point and stroke order.",
+      "prerequisites": [
+        "letter-recognition-N",
+        "hw-pencil-grip"
+      ],
+      "ageBand": "3-4",
+      "status": "planned",
+      "set": 1,
+      "grapheme": "n"
+    },
+    {
+      "id": "letter-recognition-M",
+      "strand": "alphabet-knowledge",
+      "stage": 3,
+      "title": "Recognise M and m",
+      "description": "Finds and names capital M and small m among other letters.",
+      "prerequisites": [
+        "letter-recognition-N"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 2,
+      "grapheme": "m"
+    },
+    {
+      "id": "letter-sound-m",
+      "strand": "letter-sounds",
+      "stage": 3,
+      "title": "Say the sound for m",
+      "description": "Says the sound /m/ for the letter m and picks a picture that starts with it.",
+      "prerequisites": [
+        "letter-recognition-M",
+        "letter-sound-n"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 2,
+      "grapheme": "m",
+      "phoneme": "/m/"
+    },
+    {
+      "id": "letter-formation-M",
+      "strand": "handwriting",
+      "stage": 3,
+      "title": "Form M and m",
+      "description": "Writes capital M and small m with the correct starting point and stroke order.",
+      "prerequisites": [
+        "letter-recognition-M",
+        "hw-pencil-grip"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 2,
+      "grapheme": "m"
+    },
+    {
+      "id": "letter-recognition-D",
+      "strand": "alphabet-knowledge",
+      "stage": 3,
+      "title": "Recognise D and d",
+      "description": "Finds and names capital D and small d among other letters.",
+      "prerequisites": [
+        "letter-recognition-M"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 2,
+      "grapheme": "d"
+    },
+    {
+      "id": "letter-sound-d",
+      "strand": "letter-sounds",
+      "stage": 3,
+      "title": "Say the sound for d",
+      "description": "Says the sound /d/ for the letter d and picks a picture that starts with it.",
+      "prerequisites": [
+        "letter-recognition-D",
+        "letter-sound-m"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 2,
+      "grapheme": "d",
+      "phoneme": "/d/"
+    },
+    {
+      "id": "letter-formation-D",
+      "strand": "handwriting",
+      "stage": 3,
+      "title": "Form D and d",
+      "description": "Writes capital D and small d with the correct starting point and stroke order.",
+      "prerequisites": [
+        "letter-recognition-D",
+        "hw-pencil-grip"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 2,
+      "grapheme": "d"
+    },
+    {
+      "id": "letter-recognition-G",
+      "strand": "alphabet-knowledge",
+      "stage": 3,
+      "title": "Recognise G and g",
+      "description": "Finds and names capital G and small g among other letters.",
+      "prerequisites": [
+        "letter-recognition-D"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 2,
+      "grapheme": "g"
+    },
+    {
+      "id": "letter-sound-g",
+      "strand": "letter-sounds",
+      "stage": 3,
+      "title": "Say the sound for g",
+      "description": "Says the sound /g/ for the letter g and picks a picture that starts with it.",
+      "prerequisites": [
+        "letter-recognition-G",
+        "letter-sound-d"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 2,
+      "grapheme": "g",
+      "phoneme": "/g/"
+    },
+    {
+      "id": "letter-formation-G",
+      "strand": "handwriting",
+      "stage": 3,
+      "title": "Form G and g",
+      "description": "Writes capital G and small g with the correct starting point and stroke order.",
+      "prerequisites": [
+        "letter-recognition-G",
+        "hw-pencil-grip"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 2,
+      "grapheme": "g"
+    },
+    {
+      "id": "letter-recognition-O",
+      "strand": "alphabet-knowledge",
+      "stage": 3,
+      "title": "Recognise O and o",
+      "description": "Finds and names capital O and small o among other letters.",
+      "prerequisites": [
+        "letter-recognition-G"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 2,
+      "grapheme": "o"
+    },
+    {
+      "id": "letter-sound-o",
+      "strand": "letter-sounds",
+      "stage": 3,
+      "title": "Say the sound for o",
+      "description": "Says the sound /ɒ/ for the letter o and picks a picture that starts with it.",
+      "prerequisites": [
+        "letter-recognition-O",
+        "letter-sound-g"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 2,
+      "grapheme": "o",
+      "phoneme": "/ɒ/"
+    },
+    {
+      "id": "letter-formation-O",
+      "strand": "handwriting",
+      "stage": 3,
+      "title": "Form O and o",
+      "description": "Writes capital O and small o with the correct starting point and stroke order.",
+      "prerequisites": [
+        "letter-recognition-O",
+        "hw-pencil-grip"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 2,
+      "grapheme": "o"
+    },
+    {
+      "id": "letter-recognition-C",
+      "strand": "alphabet-knowledge",
+      "stage": 3,
+      "title": "Recognise C and c",
+      "description": "Finds and names capital C and small c among other letters.",
+      "prerequisites": [
+        "letter-recognition-O"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 2,
+      "grapheme": "c"
+    },
+    {
+      "id": "letter-sound-c",
+      "strand": "letter-sounds",
+      "stage": 3,
+      "title": "Say the sound for c",
+      "description": "Says the sound /k/ for the letter c and picks a picture that starts with it.",
+      "prerequisites": [
+        "letter-recognition-C",
+        "letter-sound-o"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 2,
+      "grapheme": "c",
+      "phoneme": "/k/"
+    },
+    {
+      "id": "letter-formation-C",
+      "strand": "handwriting",
+      "stage": 3,
+      "title": "Form C and c",
+      "description": "Writes capital C and small c with the correct starting point and stroke order.",
+      "prerequisites": [
+        "letter-recognition-C",
+        "hw-pencil-grip"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 2,
+      "grapheme": "c"
+    },
+    {
+      "id": "letter-recognition-K",
+      "strand": "alphabet-knowledge",
+      "stage": 3,
+      "title": "Recognise K and k",
+      "description": "Finds and names capital K and small k among other letters.",
+      "prerequisites": [
+        "letter-recognition-C"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 2,
+      "grapheme": "k"
+    },
+    {
+      "id": "letter-sound-k",
+      "strand": "letter-sounds",
+      "stage": 3,
+      "title": "Say the sound for k",
+      "description": "Says the sound /k/ for the letter k and picks a picture that starts with it.",
+      "prerequisites": [
+        "letter-recognition-K",
+        "letter-sound-c"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 2,
+      "grapheme": "k",
+      "phoneme": "/k/"
+    },
+    {
+      "id": "letter-formation-K",
+      "strand": "handwriting",
+      "stage": 3,
+      "title": "Form K and k",
+      "description": "Writes capital K and small k with the correct starting point and stroke order.",
+      "prerequisites": [
+        "letter-recognition-K",
+        "hw-pencil-grip"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 2,
+      "grapheme": "k"
+    },
+    {
+      "id": "letter-recognition-E",
+      "strand": "alphabet-knowledge",
+      "stage": 4,
+      "title": "Recognise E and e",
+      "description": "Finds and names capital E and small e among other letters.",
+      "prerequisites": [
+        "letter-recognition-K"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 3,
+      "grapheme": "e"
+    },
+    {
+      "id": "letter-sound-e",
+      "strand": "letter-sounds",
+      "stage": 4,
+      "title": "Say the sound for e",
+      "description": "Says the sound /ɛ/ for the letter e and picks a picture that starts with it.",
+      "prerequisites": [
+        "letter-recognition-E",
+        "letter-sound-k"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 3,
+      "grapheme": "e",
+      "phoneme": "/ɛ/"
+    },
+    {
+      "id": "letter-formation-E",
+      "strand": "handwriting",
+      "stage": 4,
+      "title": "Form E and e",
+      "description": "Writes capital E and small e with the correct starting point and stroke order.",
+      "prerequisites": [
+        "letter-recognition-E",
+        "hw-pencil-grip"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 3,
+      "grapheme": "e"
+    },
+    {
+      "id": "letter-recognition-U",
+      "strand": "alphabet-knowledge",
+      "stage": 4,
+      "title": "Recognise U and u",
+      "description": "Finds and names capital U and small u among other letters.",
+      "prerequisites": [
+        "letter-recognition-E"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 3,
+      "grapheme": "u"
+    },
+    {
+      "id": "letter-sound-u",
+      "strand": "letter-sounds",
+      "stage": 4,
+      "title": "Say the sound for u",
+      "description": "Says the sound /ʌ/ for the letter u and picks a picture that starts with it.",
+      "prerequisites": [
+        "letter-recognition-U",
+        "letter-sound-e"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 3,
+      "grapheme": "u",
+      "phoneme": "/ʌ/"
+    },
+    {
+      "id": "letter-formation-U",
+      "strand": "handwriting",
+      "stage": 4,
+      "title": "Form U and u",
+      "description": "Writes capital U and small u with the correct starting point and stroke order.",
+      "prerequisites": [
+        "letter-recognition-U",
+        "hw-pencil-grip"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 3,
+      "grapheme": "u"
+    },
+    {
+      "id": "letter-recognition-R",
+      "strand": "alphabet-knowledge",
+      "stage": 4,
+      "title": "Recognise R and r",
+      "description": "Finds and names capital R and small r among other letters.",
+      "prerequisites": [
+        "letter-recognition-U"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 3,
+      "grapheme": "r"
+    },
+    {
+      "id": "letter-sound-r",
+      "strand": "letter-sounds",
+      "stage": 4,
+      "title": "Say the sound for r",
+      "description": "Says the sound /r/ for the letter r and picks a picture that starts with it.",
+      "prerequisites": [
+        "letter-recognition-R",
+        "letter-sound-u"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 3,
+      "grapheme": "r",
+      "phoneme": "/r/"
+    },
+    {
+      "id": "letter-formation-R",
+      "strand": "handwriting",
+      "stage": 4,
+      "title": "Form R and r",
+      "description": "Writes capital R and small r with the correct starting point and stroke order.",
+      "prerequisites": [
+        "letter-recognition-R",
+        "hw-pencil-grip"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 3,
+      "grapheme": "r"
+    },
+    {
+      "id": "letter-recognition-H",
+      "strand": "alphabet-knowledge",
+      "stage": 4,
+      "title": "Recognise H and h",
+      "description": "Finds and names capital H and small h among other letters.",
+      "prerequisites": [
+        "letter-recognition-R"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 3,
+      "grapheme": "h"
+    },
+    {
+      "id": "letter-sound-h",
+      "strand": "letter-sounds",
+      "stage": 4,
+      "title": "Say the sound for h",
+      "description": "Says the sound /h/ for the letter h and picks a picture that starts with it.",
+      "prerequisites": [
+        "letter-recognition-H",
+        "letter-sound-r"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 3,
+      "grapheme": "h",
+      "phoneme": "/h/"
+    },
+    {
+      "id": "letter-formation-H",
+      "strand": "handwriting",
+      "stage": 4,
+      "title": "Form H and h",
+      "description": "Writes capital H and small h with the correct starting point and stroke order.",
+      "prerequisites": [
+        "letter-recognition-H",
+        "hw-pencil-grip"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 3,
+      "grapheme": "h"
+    },
+    {
+      "id": "letter-recognition-B",
+      "strand": "alphabet-knowledge",
+      "stage": 4,
+      "title": "Recognise B and b",
+      "description": "Finds and names capital B and small b among other letters.",
+      "prerequisites": [
+        "letter-recognition-H"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 3,
+      "grapheme": "b"
+    },
+    {
+      "id": "letter-sound-b",
+      "strand": "letter-sounds",
+      "stage": 4,
+      "title": "Say the sound for b",
+      "description": "Says the sound /b/ for the letter b and picks a picture that starts with it.",
+      "prerequisites": [
+        "letter-recognition-B",
+        "letter-sound-h"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 3,
+      "grapheme": "b",
+      "phoneme": "/b/"
+    },
+    {
+      "id": "letter-formation-B",
+      "strand": "handwriting",
+      "stage": 4,
+      "title": "Form B and b",
+      "description": "Writes capital B and small b with the correct starting point and stroke order.",
+      "prerequisites": [
+        "letter-recognition-B",
+        "hw-pencil-grip"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 3,
+      "grapheme": "b"
+    },
+    {
+      "id": "letter-recognition-F",
+      "strand": "alphabet-knowledge",
+      "stage": 4,
+      "title": "Recognise F and f",
+      "description": "Finds and names capital F and small f among other letters.",
+      "prerequisites": [
+        "letter-recognition-B"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 3,
+      "grapheme": "f"
+    },
+    {
+      "id": "letter-sound-f",
+      "strand": "letter-sounds",
+      "stage": 4,
+      "title": "Say the sound for f",
+      "description": "Says the sound /f/ for the letter f and picks a picture that starts with it.",
+      "prerequisites": [
+        "letter-recognition-F",
+        "letter-sound-b"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 3,
+      "grapheme": "f",
+      "phoneme": "/f/"
+    },
+    {
+      "id": "letter-formation-F",
+      "strand": "handwriting",
+      "stage": 4,
+      "title": "Form F and f",
+      "description": "Writes capital F and small f with the correct starting point and stroke order.",
+      "prerequisites": [
+        "letter-recognition-F",
+        "hw-pencil-grip"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 3,
+      "grapheme": "f"
+    },
+    {
+      "id": "letter-recognition-L",
+      "strand": "alphabet-knowledge",
+      "stage": 4,
+      "title": "Recognise L and l",
+      "description": "Finds and names capital L and small l among other letters.",
+      "prerequisites": [
+        "letter-recognition-F"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 3,
+      "grapheme": "l"
+    },
+    {
+      "id": "letter-sound-l",
+      "strand": "letter-sounds",
+      "stage": 4,
+      "title": "Say the sound for l",
+      "description": "Says the sound /l/ for the letter l and picks a picture that starts with it.",
+      "prerequisites": [
+        "letter-recognition-L",
+        "letter-sound-f"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 3,
+      "grapheme": "l",
+      "phoneme": "/l/"
+    },
+    {
+      "id": "letter-formation-L",
+      "strand": "handwriting",
+      "stage": 4,
+      "title": "Form L and l",
+      "description": "Writes capital L and small l with the correct starting point and stroke order.",
+      "prerequisites": [
+        "letter-recognition-L",
+        "hw-pencil-grip"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 3,
+      "grapheme": "l"
+    },
+    {
+      "id": "letter-recognition-J",
+      "strand": "alphabet-knowledge",
+      "stage": 5,
+      "title": "Recognise J and j",
+      "description": "Finds and names capital J and small j among other letters.",
+      "prerequisites": [
+        "letter-recognition-L"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 4,
+      "grapheme": "j"
+    },
+    {
+      "id": "letter-sound-j",
+      "strand": "letter-sounds",
+      "stage": 5,
+      "title": "Say the sound for j",
+      "description": "Says the sound /dʒ/ for the letter j and picks a picture that starts with it.",
+      "prerequisites": [
+        "letter-recognition-J",
+        "letter-sound-l"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 4,
+      "grapheme": "j",
+      "phoneme": "/dʒ/"
+    },
+    {
+      "id": "letter-formation-J",
+      "strand": "handwriting",
+      "stage": 5,
+      "title": "Form J and j",
+      "description": "Writes capital J and small j with the correct starting point and stroke order.",
+      "prerequisites": [
+        "letter-recognition-J",
+        "hw-pencil-grip"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 4,
+      "grapheme": "j"
+    },
+    {
+      "id": "letter-recognition-V",
+      "strand": "alphabet-knowledge",
+      "stage": 5,
+      "title": "Recognise V and v",
+      "description": "Finds and names capital V and small v among other letters.",
+      "prerequisites": [
+        "letter-recognition-J"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 4,
+      "grapheme": "v"
+    },
+    {
+      "id": "letter-sound-v",
+      "strand": "letter-sounds",
+      "stage": 5,
+      "title": "Say the sound for v",
+      "description": "Says the sound /v/ for the letter v and picks a picture that starts with it.",
+      "prerequisites": [
+        "letter-recognition-V",
+        "letter-sound-j"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 4,
+      "grapheme": "v",
+      "phoneme": "/v/"
+    },
+    {
+      "id": "letter-formation-V",
+      "strand": "handwriting",
+      "stage": 5,
+      "title": "Form V and v",
+      "description": "Writes capital V and small v with the correct starting point and stroke order.",
+      "prerequisites": [
+        "letter-recognition-V",
+        "hw-pencil-grip"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 4,
+      "grapheme": "v"
+    },
+    {
+      "id": "letter-recognition-W",
+      "strand": "alphabet-knowledge",
+      "stage": 5,
+      "title": "Recognise W and w",
+      "description": "Finds and names capital W and small w among other letters.",
+      "prerequisites": [
+        "letter-recognition-V"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 4,
+      "grapheme": "w"
+    },
+    {
+      "id": "letter-sound-w",
+      "strand": "letter-sounds",
+      "stage": 5,
+      "title": "Say the sound for w",
+      "description": "Says the sound /w/ for the letter w and picks a picture that starts with it.",
+      "prerequisites": [
+        "letter-recognition-W",
+        "letter-sound-v"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 4,
+      "grapheme": "w",
+      "phoneme": "/w/"
+    },
+    {
+      "id": "letter-formation-W",
+      "strand": "handwriting",
+      "stage": 5,
+      "title": "Form W and w",
+      "description": "Writes capital W and small w with the correct starting point and stroke order.",
+      "prerequisites": [
+        "letter-recognition-W",
+        "hw-pencil-grip"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 4,
+      "grapheme": "w"
+    },
+    {
+      "id": "letter-recognition-X",
+      "strand": "alphabet-knowledge",
+      "stage": 5,
+      "title": "Recognise X and x",
+      "description": "Finds and names capital X and small x among other letters.",
+      "prerequisites": [
+        "letter-recognition-W"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 4,
+      "grapheme": "x"
+    },
+    {
+      "id": "letter-sound-x",
+      "strand": "letter-sounds",
+      "stage": 5,
+      "title": "Say the sound for x",
+      "description": "Says the sound /ks/ for the letter x and picks a picture that starts with it.",
+      "prerequisites": [
+        "letter-recognition-X",
+        "letter-sound-w"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 4,
+      "grapheme": "x",
+      "phoneme": "/ks/"
+    },
+    {
+      "id": "letter-formation-X",
+      "strand": "handwriting",
+      "stage": 5,
+      "title": "Form X and x",
+      "description": "Writes capital X and small x with the correct starting point and stroke order.",
+      "prerequisites": [
+        "letter-recognition-X",
+        "hw-pencil-grip"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 4,
+      "grapheme": "x"
+    },
+    {
+      "id": "letter-recognition-Y",
+      "strand": "alphabet-knowledge",
+      "stage": 5,
+      "title": "Recognise Y and y",
+      "description": "Finds and names capital Y and small y among other letters.",
+      "prerequisites": [
+        "letter-recognition-X"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 4,
+      "grapheme": "y"
+    },
+    {
+      "id": "letter-sound-y",
+      "strand": "letter-sounds",
+      "stage": 5,
+      "title": "Say the sound for y",
+      "description": "Says the sound /j/ for the letter y and picks a picture that starts with it.",
+      "prerequisites": [
+        "letter-recognition-Y",
+        "letter-sound-x"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 4,
+      "grapheme": "y",
+      "phoneme": "/j/"
+    },
+    {
+      "id": "letter-formation-Y",
+      "strand": "handwriting",
+      "stage": 5,
+      "title": "Form Y and y",
+      "description": "Writes capital Y and small y with the correct starting point and stroke order.",
+      "prerequisites": [
+        "letter-recognition-Y",
+        "hw-pencil-grip"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 4,
+      "grapheme": "y"
+    },
+    {
+      "id": "letter-recognition-Z",
+      "strand": "alphabet-knowledge",
+      "stage": 5,
+      "title": "Recognise Z and z",
+      "description": "Finds and names capital Z and small z among other letters.",
+      "prerequisites": [
+        "letter-recognition-Y"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 4,
+      "grapheme": "z"
+    },
+    {
+      "id": "letter-sound-z",
+      "strand": "letter-sounds",
+      "stage": 5,
+      "title": "Say the sound for z",
+      "description": "Says the sound /z/ for the letter z and picks a picture that starts with it.",
+      "prerequisites": [
+        "letter-recognition-Z",
+        "letter-sound-y"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 4,
+      "grapheme": "z",
+      "phoneme": "/z/"
+    },
+    {
+      "id": "letter-formation-Z",
+      "strand": "handwriting",
+      "stage": 5,
+      "title": "Form Z and z",
+      "description": "Writes capital Z and small z with the correct starting point and stroke order.",
+      "prerequisites": [
+        "letter-recognition-Z",
+        "hw-pencil-grip"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "set": 4,
+      "grapheme": "z"
+    },
+    {
+      "id": "bd-blend-vc",
+      "strand": "blending-decoding",
+      "stage": 2,
+      "title": "Blend two-sound words",
+      "description": "Sounds out and blends words such as at, in and is.",
+      "prerequisites": [
+        "pa-oral-blend",
+        "letter-sound-a",
+        "letter-sound-t",
+        "letter-sound-s",
+        "letter-sound-i",
+        "letter-sound-n",
+        "pc-direction"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "decodableWords": [
+        "at",
+        "as",
+        "is",
+        "it",
+        "in",
+        "an"
+      ],
+      "allowedLetters": [
+        "a",
+        "i",
+        "n",
+        "p",
+        "s",
+        "t"
+      ]
+    },
+    {
+      "id": "bd-blend-cvc-1",
+      "strand": "blending-decoding",
+      "stage": 2,
+      "title": "Blend three-sound words (set 1)",
+      "description": "Sounds out and blends CVC words using only set 1 letters.",
+      "prerequisites": [
+        "bd-blend-vc",
+        "letter-sound-p"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "decodableWords": [
+        "sat",
+        "sit",
+        "sip",
+        "tap",
+        "tip",
+        "tin",
+        "pat",
+        "pit",
+        "pin",
+        "nap",
+        "nip",
+        "pan",
+        "tan",
+        "sap",
+        "pip"
+      ],
+      "allowedLetters": [
+        "a",
+        "i",
+        "n",
+        "p",
+        "s",
+        "t"
+      ]
+    },
+    {
+      "id": "bd-blend-cvc-2",
+      "strand": "blending-decoding",
+      "stage": 3,
+      "title": "Blend three-sound words (set 2)",
+      "description": "Sounds out and blends CVC words using sets 1 and 2.",
+      "prerequisites": [
+        "bd-blend-cvc-1",
+        "letter-sound-a",
+        "letter-sound-s",
+        "letter-sound-t",
+        "letter-sound-p",
+        "letter-sound-i",
+        "letter-sound-n",
+        "letter-sound-m",
+        "letter-sound-d",
+        "letter-sound-g",
+        "letter-sound-o",
+        "letter-sound-c",
+        "letter-sound-k"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "decodableWords": [
+        "mat",
+        "map",
+        "man",
+        "mad",
+        "dad",
+        "dip",
+        "dog",
+        "dig",
+        "got",
+        "pot",
+        "top",
+        "not",
+        "cat",
+        "cot",
+        "cap",
+        "can",
+        "kid",
+        "kit",
+        "mop",
+        "pig",
+        "gap",
+        "did",
+        "dim"
+      ],
+      "allowedLetters": [
+        "a",
+        "c",
+        "d",
+        "g",
+        "i",
+        "k",
+        "m",
+        "n",
+        "o",
+        "p",
+        "s",
+        "t"
+      ]
+    },
+    {
+      "id": "bd-blend-cvc-3",
+      "strand": "blending-decoding",
+      "stage": 4,
+      "title": "Blend three-sound words (set 3)",
+      "description": "Sounds out and blends CVC words using sets 1 to 3.",
+      "prerequisites": [
+        "bd-blend-cvc-2",
+        "letter-sound-a",
+        "letter-sound-s",
+        "letter-sound-t",
+        "letter-sound-p",
+        "letter-sound-i",
+        "letter-sound-n",
+        "letter-sound-m",
+        "letter-sound-d",
+        "letter-sound-g",
+        "letter-sound-o",
+        "letter-sound-c",
+        "letter-sound-k",
+        "letter-sound-e",
+        "letter-sound-u",
+        "letter-sound-r",
+        "letter-sound-h",
+        "letter-sound-b",
+        "letter-sound-f",
+        "letter-sound-l"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "decodableWords": [
+        "bed",
+        "red",
+        "hen",
+        "pen",
+        "ten",
+        "net",
+        "get",
+        "set",
+        "men",
+        "hut",
+        "bus",
+        "bun",
+        "cup",
+        "sun",
+        "run",
+        "rug",
+        "hug",
+        "hot",
+        "hop",
+        "hit",
+        "big",
+        "bat",
+        "bag",
+        "fan",
+        "fun",
+        "fit",
+        "fig",
+        "fog",
+        "leg",
+        "let",
+        "lip",
+        "lap",
+        "lot",
+        "lid",
+        "log"
+      ],
+      "allowedLetters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p",
+        "r",
+        "s",
+        "t",
+        "u"
+      ]
+    },
+    {
+      "id": "bd-adjacent-consonants",
+      "strand": "blending-decoding",
+      "stage": 5,
+      "title": "Blend adjacent consonants",
+      "description": "Blends words with two consonants together such as stop and flag.",
+      "prerequisites": [
+        "bd-blend-cvc-3"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "decodableWords": [
+        "stop",
+        "step",
+        "spin",
+        "snap",
+        "spot",
+        "skip",
+        "slip",
+        "slap",
+        "flag",
+        "flat",
+        "clap",
+        "plan",
+        "trip",
+        "drip",
+        "grin",
+        "crab",
+        "frog",
+        "drum",
+        "plum",
+        "glad",
+        "grub"
+      ],
+      "allowedLetters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p",
+        "r",
+        "s",
+        "t",
+        "u"
+      ]
+    },
+    {
+      "id": "letter-sound-sh",
+      "strand": "letter-sounds",
+      "stage": 5,
+      "title": "Say the sound for sh",
+      "description": "Says the sound /ʃ/ for the letters sh (for example shell).",
+      "prerequisites": [
+        "letter-sound-l"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "grapheme": "sh",
+      "phoneme": "/ʃ/"
+    },
+    {
+      "id": "letter-sound-ch",
+      "strand": "letter-sounds",
+      "stage": 5,
+      "title": "Say the sound for ch",
+      "description": "Says the sound /tʃ/ for the letters ch (for example chip).",
+      "prerequisites": [
+        "letter-sound-sh"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "grapheme": "ch",
+      "phoneme": "/tʃ/"
+    },
+    {
+      "id": "letter-sound-th",
+      "strand": "letter-sounds",
+      "stage": 5,
+      "title": "Say the sound for th",
+      "description": "Says the sound /θ/ and /ð/ for the letters th (for example thin and this).",
+      "prerequisites": [
+        "letter-sound-ch"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "grapheme": "th",
+      "phoneme": "/θ/ and /ð/"
+    },
+    {
+      "id": "letter-sound-ng",
+      "strand": "letter-sounds",
+      "stage": 5,
+      "title": "Say the sound for ng",
+      "description": "Says the sound /ŋ/ for the letters ng (for example ring).",
+      "prerequisites": [
+        "letter-sound-th"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "grapheme": "ng",
+      "phoneme": "/ŋ/"
+    },
+    {
+      "id": "letter-sound-qu",
+      "strand": "letter-sounds",
+      "stage": 5,
+      "title": "Say the sound for qu",
+      "description": "Says the sound /kw/ for the letters qu (for example queen).",
+      "prerequisites": [
+        "letter-sound-ng"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "grapheme": "qu",
+      "phoneme": "/kw/"
+    },
+    {
+      "id": "letter-sound-ai",
+      "strand": "letter-sounds",
+      "stage": 6,
+      "title": "Say the sound for ai",
+      "description": "Says the sound /eɪ/ for the letters ai (for example rain).",
+      "prerequisites": [
+        "letter-sound-qu"
+      ],
+      "ageBand": "7-9",
+      "status": "planned",
+      "grapheme": "ai",
+      "phoneme": "/eɪ/"
+    },
+    {
+      "id": "letter-sound-ee",
+      "strand": "letter-sounds",
+      "stage": 6,
+      "title": "Say the sound for ee",
+      "description": "Says the sound /iː/ for the letters ee (for example feet).",
+      "prerequisites": [
+        "letter-sound-ai"
+      ],
+      "ageBand": "7-9",
+      "status": "planned",
+      "grapheme": "ee",
+      "phoneme": "/iː/"
+    },
+    {
+      "id": "letter-sound-igh",
+      "strand": "letter-sounds",
+      "stage": 6,
+      "title": "Say the sound for igh",
+      "description": "Says the sound /aɪ/ for the letters igh (for example night).",
+      "prerequisites": [
+        "letter-sound-ee"
+      ],
+      "ageBand": "7-9",
+      "status": "planned",
+      "grapheme": "igh",
+      "phoneme": "/aɪ/"
+    },
+    {
+      "id": "letter-sound-oa",
+      "strand": "letter-sounds",
+      "stage": 6,
+      "title": "Say the sound for oa",
+      "description": "Says the sound /əʊ/ for the letters oa (for example boat).",
+      "prerequisites": [
+        "letter-sound-igh"
+      ],
+      "ageBand": "7-9",
+      "status": "planned",
+      "grapheme": "oa",
+      "phoneme": "/əʊ/"
+    },
+    {
+      "id": "letter-sound-oo",
+      "strand": "letter-sounds",
+      "stage": 6,
+      "title": "Say the sound for oo",
+      "description": "Says the sound /uː/ and /ʊ/ for the letters oo (for example moon and book).",
+      "prerequisites": [
+        "letter-sound-oa"
+      ],
+      "ageBand": "7-9",
+      "status": "planned",
+      "grapheme": "oo",
+      "phoneme": "/uː/ and /ʊ/"
+    },
+    {
+      "id": "letter-sound-ar",
+      "strand": "letter-sounds",
+      "stage": 6,
+      "title": "Say the sound for ar",
+      "description": "Says the sound /ɑː/ for the letters ar (for example car).",
+      "prerequisites": [
+        "letter-sound-oo"
+      ],
+      "ageBand": "7-9",
+      "status": "planned",
+      "grapheme": "ar",
+      "phoneme": "/ɑː/"
+    },
+    {
+      "id": "letter-sound-or",
+      "strand": "letter-sounds",
+      "stage": 6,
+      "title": "Say the sound for or",
+      "description": "Says the sound /ɔː/ for the letters or (for example fork).",
+      "prerequisites": [
+        "letter-sound-ar"
+      ],
+      "ageBand": "7-9",
+      "status": "planned",
+      "grapheme": "or",
+      "phoneme": "/ɔː/"
+    },
+    {
+      "id": "letter-sound-ur",
+      "strand": "letter-sounds",
+      "stage": 6,
+      "title": "Say the sound for ur",
+      "description": "Says the sound /ɜː/ for the letters ur (for example turn).",
+      "prerequisites": [
+        "letter-sound-or"
+      ],
+      "ageBand": "7-9",
+      "status": "planned",
+      "grapheme": "ur",
+      "phoneme": "/ɜː/"
+    },
+    {
+      "id": "letter-sound-ow",
+      "strand": "letter-sounds",
+      "stage": 6,
+      "title": "Say the sound for ow",
+      "description": "Says the sound /aʊ/ for the letters ow (for example cow).",
+      "prerequisites": [
+        "letter-sound-ur"
+      ],
+      "ageBand": "7-9",
+      "status": "planned",
+      "grapheme": "ow",
+      "phoneme": "/aʊ/"
+    },
+    {
+      "id": "letter-sound-oi",
+      "strand": "letter-sounds",
+      "stage": 6,
+      "title": "Say the sound for oi",
+      "description": "Says the sound /ɔɪ/ for the letters oi (for example coin).",
+      "prerequisites": [
+        "letter-sound-ow"
+      ],
+      "ageBand": "7-9",
+      "status": "planned",
+      "grapheme": "oi",
+      "phoneme": "/ɔɪ/"
+    },
+    {
+      "id": "letter-sound-ear",
+      "strand": "letter-sounds",
+      "stage": 6,
+      "title": "Say the sound for ear",
+      "description": "Says the sound /ɪə/ for the letters ear (for example ear).",
+      "prerequisites": [
+        "letter-sound-oi"
+      ],
+      "ageBand": "7-9",
+      "status": "planned",
+      "grapheme": "ear",
+      "phoneme": "/ɪə/"
+    },
+    {
+      "id": "letter-sound-air",
+      "strand": "letter-sounds",
+      "stage": 6,
+      "title": "Say the sound for air",
+      "description": "Says the sound /eə/ for the letters air (for example hair).",
+      "prerequisites": [
+        "letter-sound-ear"
+      ],
+      "ageBand": "7-9",
+      "status": "planned",
+      "grapheme": "air",
+      "phoneme": "/eə/"
+    },
+    {
+      "id": "letter-sound-ure",
+      "strand": "letter-sounds",
+      "stage": 6,
+      "title": "Say the sound for ure",
+      "description": "Says the sound /ʊə/ for the letters ure (for example sure).",
+      "prerequisites": [
+        "letter-sound-air"
+      ],
+      "ageBand": "7-9",
+      "status": "planned",
+      "grapheme": "ure",
+      "phoneme": "/ʊə/"
+    },
+    {
+      "id": "letter-sound-er",
+      "strand": "letter-sounds",
+      "stage": 6,
+      "title": "Say the sound for er",
+      "description": "Says the sound /ə/ for the letters er (for example sister).",
+      "prerequisites": [
+        "letter-sound-ure"
+      ],
+      "ageBand": "7-9",
+      "status": "planned",
+      "grapheme": "er",
+      "phoneme": "/ə/"
+    },
+    {
+      "id": "bd-digraph-sh",
+      "strand": "blending-decoding",
+      "stage": 5,
+      "title": "Read words with sh",
+      "description": "Reads decodable words containing sh.",
+      "prerequisites": [
+        "letter-sound-sh",
+        "bd-blend-cvc-3"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "decodableWords": [
+        "ship",
+        "shop",
+        "shed",
+        "fish",
+        "dish",
+        "shut",
+        "shell"
+      ],
+      "allowedLetters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p",
+        "r",
+        "s",
+        "t",
+        "u"
+      ]
+    },
+    {
+      "id": "bd-digraph-ch",
+      "strand": "blending-decoding",
+      "stage": 5,
+      "title": "Read words with ch",
+      "description": "Reads decodable words containing ch.",
+      "prerequisites": [
+        "letter-sound-ch",
+        "bd-blend-cvc-3"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "decodableWords": [
+        "chip",
+        "chop",
+        "chat",
+        "much",
+        "such",
+        "rich",
+        "chin"
+      ],
+      "allowedLetters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p",
+        "r",
+        "s",
+        "t",
+        "u"
+      ]
+    },
+    {
+      "id": "bd-digraph-th",
+      "strand": "blending-decoding",
+      "stage": 5,
+      "title": "Read words with th",
+      "description": "Reads decodable words containing th.",
+      "prerequisites": [
+        "letter-sound-th",
+        "bd-blend-cvc-3"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "decodableWords": [
+        "this",
+        "that",
+        "then",
+        "thin",
+        "path"
+      ],
+      "allowedLetters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p",
+        "r",
+        "s",
+        "t",
+        "u"
+      ]
+    },
+    {
+      "id": "bd-digraph-ng",
+      "strand": "blending-decoding",
+      "stage": 5,
+      "title": "Read words with ng",
+      "description": "Reads decodable words containing ng.",
+      "prerequisites": [
+        "letter-sound-ng",
+        "bd-blend-cvc-3"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "decodableWords": [
+        "ring",
+        "sing",
+        "song",
+        "long",
+        "king",
+        "hang",
+        "rung"
+      ],
+      "allowedLetters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p",
+        "r",
+        "s",
+        "t",
+        "u"
+      ]
+    },
+    {
+      "id": "bd-vowel-digraphs",
+      "strand": "blending-decoding",
+      "stage": 6,
+      "title": "Read words with vowel digraphs",
+      "description": "Reads decodable words with ai ee igh oa oo and similar groups.",
+      "prerequisites": [
+        "bd-adjacent-consonants",
+        "letter-sound-ai",
+        "letter-sound-ee",
+        "letter-sound-igh",
+        "letter-sound-oa",
+        "letter-sound-oo"
+      ],
+      "ageBand": "7-9",
+      "status": "planned"
+    },
+    {
+      "id": "bd-multisyllable",
+      "strand": "blending-decoding",
+      "stage": 7,
+      "title": "Read two-syllable words",
+      "description": "Splits and reads two-syllable words made of taught sounds.",
+      "prerequisites": [
+        "bd-vowel-digraphs"
+      ],
+      "ageBand": "7-9",
+      "status": "planned"
+    },
+    {
+      "id": "bd-split-digraphs",
+      "strand": "blending-decoding",
+      "stage": 7,
+      "title": "Read split digraphs",
+      "description": "Reads words such as make, like and home.",
+      "prerequisites": [
+        "bd-vowel-digraphs"
+      ],
+      "ageBand": "7-9",
+      "status": "planned"
+    },
+    {
+      "id": "bd-alt-spellings",
+      "strand": "blending-decoding",
+      "stage": 7,
+      "title": "Read alternative spellings",
+      "description": "Reads words using alternative spellings of known sounds.",
+      "prerequisites": [
+        "bd-split-digraphs"
+      ],
+      "ageBand": "7-9",
+      "status": "planned"
+    },
+    {
+      "id": "tw-set-1",
+      "strand": "tricky-words",
+      "stage": 3,
+      "title": "Read first tricky words",
+      "description": "Reads the, to, I, no, go, into.",
+      "prerequisites": [
+        "bd-blend-cvc-1"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "decodableWords": [
+        "the",
+        "to",
+        "I",
+        "no",
+        "go",
+        "into"
+      ]
+    },
+    {
+      "id": "tw-set-2",
+      "strand": "tricky-words",
+      "stage": 4,
+      "title": "Read tricky words (set 2)",
+      "description": "Reads he, she, we, me, be, was, my, you, her, they, all, are.",
+      "prerequisites": [
+        "tw-set-1",
+        "bd-blend-cvc-2"
+      ],
+      "ageBand": "5-6",
+      "status": "planned",
+      "decodableWords": [
+        "he",
+        "she",
+        "we",
+        "me",
+        "be",
+        "was",
+        "my",
+        "you",
+        "her",
+        "they",
+        "all",
+        "are"
+      ]
+    },
+    {
+      "id": "tw-set-3",
+      "strand": "tricky-words",
+      "stage": 6,
+      "title": "Read tricky words (set 3)",
+      "description": "Reads common words with unusual spellings from the high-frequency list.",
+      "prerequisites": [
+        "tw-set-2"
+      ],
+      "ageBand": "7-9",
+      "status": "planned"
+    },
+    {
+      "id": "sp-segment-cvc",
+      "strand": "spelling",
+      "stage": 3,
+      "title": "Spell three-sound words",
+      "description": "Says the sounds in a CVC word and writes a letter for each.",
+      "prerequisites": [
+        "pa-oral-segment",
+        "bd-blend-cvc-1",
+        "letter-formation-A",
+        "letter-formation-T",
+        "letter-formation-S",
+        "letter-formation-I",
+        "letter-formation-N"
+      ],
+      "ageBand": "5-6",
+      "status": "planned"
+    },
+    {
+      "id": "sp-tricky-set-1",
+      "strand": "spelling",
+      "stage": 4,
+      "title": "Spell first tricky words",
+      "description": "Writes the, to, I, no, go.",
+      "prerequisites": [
+        "tw-set-1",
+        "sp-segment-cvc"
+      ],
+      "ageBand": "5-6",
+      "status": "planned"
+    },
+    {
+      "id": "sp-digraphs",
+      "strand": "spelling",
+      "stage": 5,
+      "title": "Spell words with digraphs",
+      "description": "Writes words with sh, ch, th, ng.",
+      "prerequisites": [
+        "sp-segment-cvc",
+        "letter-sound-sh",
+        "letter-sound-ch"
+      ],
+      "ageBand": "5-6",
+      "status": "planned"
+    },
+    {
+      "id": "sp-vowel-teams",
+      "strand": "spelling",
+      "stage": 6,
+      "title": "Spell words with vowel digraphs",
+      "description": "Chooses the right spelling for taught vowel sounds.",
+      "prerequisites": [
+        "sp-digraphs",
+        "bd-vowel-digraphs"
+      ],
+      "ageBand": "7-9",
+      "status": "planned"
+    },
+    {
+      "id": "sp-split-and-alt",
+      "strand": "spelling",
+      "stage": 7,
+      "title": "Spell with split digraphs and alternatives",
+      "description": "Chooses between spelling choices using word knowledge.",
+      "prerequisites": [
+        "sp-vowel-teams",
+        "bd-split-digraphs"
+      ],
+      "ageBand": "7-9",
+      "status": "planned"
+    },
+    {
+      "id": "hw-write-name",
+      "strand": "handwriting",
+      "stage": 3,
+      "title": "Write my name",
+      "description": "Writes own first name with correct letter formation.",
+      "prerequisites": [
+        "hw-pencil-grip"
+      ],
+      "ageBand": "5-6",
+      "status": "planned"
+    },
+    {
+      "id": "hw-spacing-size",
+      "strand": "handwriting",
+      "stage": 5,
+      "title": "Space and size letters",
+      "description": "Keeps letters on a line, similar in size, with spaces between words.",
+      "prerequisites": [
+        "hw-write-name"
+      ],
+      "ageBand": "5-6",
+      "status": "planned"
+    },
+    {
+      "id": "hw-joining-intro",
+      "strand": "handwriting",
+      "stage": 8,
+      "title": "Join letters (introduction)",
+      "description": "Starts joining common letter pairs.",
+      "prerequisites": [
+        "hw-spacing-size"
+      ],
+      "ageBand": "7-9",
+      "status": "planned"
+    },
+    {
+      "id": "vo-categories",
+      "strand": "vocabulary",
+      "stage": 2,
+      "title": "Sort words into groups",
+      "description": "Sorts pictures into groups such as animals, food, clothes.",
+      "prerequisites": [
+        "vo-everyday-words"
+      ],
+      "ageBand": "5-6",
+      "status": "planned"
+    },
+    {
+      "id": "vo-opposites",
+      "strand": "vocabulary",
+      "stage": 3,
+      "title": "Opposites",
+      "description": "Matches opposite words such as big and small.",
+      "prerequisites": [
+        "vo-categories"
+      ],
+      "ageBand": "5-6",
+      "status": "planned"
+    },
+    {
+      "id": "vo-meaning-in-context",
+      "strand": "vocabulary",
+      "stage": 5,
+      "title": "Work out a word from the story",
+      "description": "Uses the text or picture to work out a new word.",
+      "prerequisites": [
+        "vo-categories"
+      ],
+      "ageBand": "7-9",
+      "status": "planned"
+    },
+    {
+      "id": "vo-multiple-meanings",
+      "strand": "vocabulary",
+      "stage": 7,
+      "title": "Words with more than one meaning",
+      "description": "Understands that a word can mean different things.",
+      "prerequisites": [
+        "vo-meaning-in-context"
+      ],
+      "ageBand": "7-9",
+      "status": "planned"
+    },
+    {
+      "id": "fl-accurate-sentences",
+      "strand": "fluency",
+      "stage": 4,
+      "title": "Read decodable sentences accurately",
+      "description": "Reads short decodable sentences with few errors.",
+      "prerequisites": [
+        "bd-blend-cvc-3",
+        "tw-set-2"
+      ],
+      "ageBand": "5-6",
+      "status": "planned"
+    },
+    {
+      "id": "fl-pace",
+      "strand": "fluency",
+      "stage": 5,
+      "title": "Read at a steady pace",
+      "description": "Reads decodable text at a steady, conversational pace.",
+      "prerequisites": [
+        "fl-accurate-sentences"
+      ],
+      "ageBand": "5-6",
+      "status": "planned"
+    },
+    {
+      "id": "fl-punctuation",
+      "strand": "fluency",
+      "stage": 6,
+      "title": "Read with expression",
+      "description": "Uses full stops, question marks and exclamation marks to guide the voice.",
+      "prerequisites": [
+        "fl-pace"
+      ],
+      "ageBand": "7-9",
+      "status": "planned"
+    },
+    {
+      "id": "fl-repeated-reading",
+      "strand": "fluency",
+      "stage": 8,
+      "title": "Reread for smoothness",
+      "description": "Rereads a passage to improve smoothness and expression.",
+      "prerequisites": [
+        "fl-punctuation"
+      ],
+      "ageBand": "7-9",
+      "status": "planned"
+    },
+    {
+      "id": "co-listen-retell",
+      "strand": "comprehension",
+      "stage": 1,
+      "title": "Listen and retell",
+      "description": "Listens to a short story and retells what happened.",
+      "prerequisites": [
+        "vo-everyday-words"
+      ],
+      "ageBand": "3-4",
+      "status": "planned"
+    },
+    {
+      "id": "co-picture-questions",
+      "strand": "comprehension",
+      "stage": 2,
+      "title": "Answer picture questions",
+      "description": "Answers who, what and where questions about a picture or a short story.",
+      "prerequisites": [
+        "co-listen-retell"
+      ],
+      "ageBand": "5-6",
+      "status": "planned"
+    },
+    {
+      "id": "co-literal-read",
+      "strand": "comprehension",
+      "stage": 4,
+      "title": "Answer questions about a sentence",
+      "description": "Answers who and what questions about a sentence they have read.",
+      "prerequisites": [
+        "fl-accurate-sentences"
+      ],
+      "ageBand": "5-6",
+      "status": "planned"
+    },
+    {
+      "id": "co-sequence",
+      "strand": "comprehension",
+      "stage": 5,
+      "title": "Put events in order",
+      "description": "Puts story events in order.",
+      "prerequisites": [
+        "co-literal-read"
+      ],
+      "ageBand": "5-6",
+      "status": "planned"
+    },
+    {
+      "id": "co-predict",
+      "strand": "comprehension",
+      "stage": 6,
+      "title": "Predict what happens next",
+      "description": "Uses clues to say what might happen next.",
+      "prerequisites": [
+        "co-sequence"
+      ],
+      "ageBand": "7-9",
+      "status": "planned"
+    },
+    {
+      "id": "co-inference",
+      "strand": "comprehension",
+      "stage": 7,
+      "title": "Work out what is not said",
+      "description": "Uses clues in the text to work out how a character feels or why something happened.",
+      "prerequisites": [
+        "co-predict"
+      ],
+      "ageBand": "7-9",
+      "status": "planned"
+    },
+    {
+      "id": "co-main-idea",
+      "strand": "comprehension",
+      "stage": 8,
+      "title": "Say what a text is mostly about",
+      "description": "Says the main idea of a short text.",
+      "prerequisites": [
+        "co-inference"
+      ],
+      "ageBand": "7-9",
+      "status": "planned"
+    },
+    {
+      "id": "wr-label-caption",
+      "strand": "writing",
+      "stage": 4,
+      "title": "Label and caption pictures",
+      "description": "Writes a word or short phrase for a picture.",
+      "prerequisites": [
+        "sp-segment-cvc"
+      ],
+      "ageBand": "5-6",
+      "status": "planned"
+    },
+    {
+      "id": "wr-sentence-basics",
+      "strand": "writing",
+      "stage": 5,
+      "title": "Write a sentence",
+      "description": "Writes a sentence with a capital letter, spaces and a full stop.",
+      "prerequisites": [
+        "wr-label-caption",
+        "hw-spacing-size",
+        "tw-set-2"
+      ],
+      "ageBand": "5-6",
+      "status": "planned"
+    },
+    {
+      "id": "wr-sentence-order",
+      "strand": "writing",
+      "stage": 6,
+      "title": "Put words in order",
+      "description": "Builds a sentence from jumbled words and checks it makes sense.",
+      "prerequisites": [
+        "wr-sentence-basics"
+      ],
+      "ageBand": "5-6",
+      "status": "planned"
+    },
+    {
+      "id": "wr-sequence-sentences",
+      "strand": "writing",
+      "stage": 7,
+      "title": "Write two or three sentences in order",
+      "description": "Writes a short sequence of sentences about one topic.",
+      "prerequisites": [
+        "wr-sentence-order",
+        "co-sequence"
+      ],
+      "ageBand": "7-9",
+      "status": "planned"
+    },
+    {
+      "id": "wr-short-text",
+      "strand": "writing",
+      "stage": 8,
+      "title": "Write a short text",
+      "description": "Plans and writes a short text, then checks it.",
+      "prerequisites": [
+        "wr-sequence-sentences",
+        "sp-split-and-alt"
+      ],
+      "ageBand": "7-9",
+      "status": "planned"
+    }
+  ]
+}

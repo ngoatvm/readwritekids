@@ -1,0 +1,14 @@
+# Development profile. Activate with: --spring.profiles.active=dev
+logging:
+  level:
+    za.co.readwritekids: DEBUG
+    org.hibernate.SQL: DEBUG
+
+server:
+  error:
+    include-message: always
+
+spring:
+  datasource:
+    # Local-only convenience. Create the database and role as described in the README.
+    password: ${DATABASE_PASSWORD:readwrite-dev-only}

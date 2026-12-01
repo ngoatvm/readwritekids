@@ -1,0 +1,115 @@
+import React, { useRef, useState } from 'react';
+import { Button } from '../common/Button';
+import { ConfirmDialog } from '../common/ConfirmDialog';
+import { PromptBubble } from '../common/PromptBubble';
+import { lessonOutcome } from '../../lib/adaptive';
+import { CUES, LETTER_A, WELL_DONE_NEXT } from '../../lib/letterAContent';
+import type { LessonAttempt, StepResult } from '../../types';
+import { HearStep } from './HearStep';
+import { IdentifyStep } from './IdentifyStep';
+import { MeetStep } from './MeetStep';
+import { PlayStep } from './PlayStep';
+import { StepFrame } from './StepFrame';
+import { TraceStep } from './TraceStep';
+import { WelcomeStep } from './WelcomeStep';
+import { WordStep } from './WordStep';
+import type { StepOutput } from './types';
+
+const STEPS = [
+  { id: 'welcome', C: WelcomeStep },
+  { id: 'meet', C: MeetStep },
+  { id: 'hear', C: HearStep },
+  { id: 'identify', C: IdentifyStep },
+  { id: 'trace', C: TraceStep },
+  { id: 'word', C: WordStep },
+  { id: 'play', C: PlayStep },
+] as const;
+
+interface LessonPlayerProps {
+  childId: string;
+  onExit: () => void;
+  onFinish: (attempt: LessonAttempt) => void;
+}
+
+/** Runs the Letter A steps in order, then offers to save the result. */
+export const LessonPlayer: React.FC<LessonPlayerProps> = ({ childId, onExit, onFinish }) => {
+  const [idx, setIdx] = useState(0);
+  const [results, setResults] = useState<StepResult[]>([]);
+  const [confirmExit, setConfirmExit] = useState(false);
+  const startedAt = useRef(new Date().toISOString());
+  const finished = idx >= STEPS.length;
+  const outcome = lessonOutcome(results);
+
+  const complete = (r: StepOutput) => {
+    setResults((prev) => [...prev, { stepId: STEPS[idx].id, ...r }]);
+    setIdx(idx + 1);
+  };
+
+  const save = () =>
+    onFinish({
+      id: crypto.randomUUID(),
+      lessonId: LETTER_A.id,
+      childId,
+      startedAt: startedAt.current,
+      finishedAt: new Date().toISOString(),
+      steps: results,
+      outcome,
+    });
+
+  const progress = (Math.min(idx, STEPS.length) / STEPS.length) * 100;
+
+  return (
+    <div className="min-h-screen">
+      <header className="mx-auto flex max-w-[640px] items-center gap-3.5 px-[18px] py-3.5">
+        <button
+          type="button"
+          onClick={() => setConfirmExit(true)}
+          aria-label="Stop for now"
+          className="h-[52px] w-[52px] flex-none rounded-full bg-white text-xl shadow-card focus:outline-none focus-visible:ring-4 focus-visible:ring-sun-400"
+        >
+          ✕
+        </button>
+        <div
+          className="h-4 flex-1 overflow-hidden rounded-full bg-white"
+          role="progressbar"
+          aria-label="Lesson progress"
+          aria-valuemin={0}
+          aria-valuemax={STEPS.length}
+          aria-valuenow={Math.min(idx, STEPS.length)}
+        >
+          <span className="block h-full rounded-full bg-success-500 transition-[width] duration-300" style={{ width: `${progress}%` }} />
+        </div>
+      </header>
+
+      {!finished &&
+        (() => {
+          const { C, id } = STEPS[idx];
+          return <C key={id} onDone={complete} />;
+        })()}
+
+      {finished && (
+        <StepFrame>
+          <PromptBubble cue={CUES.celebrate} />
+          <div className="animate-pop text-6xl motion-reduce:animate-none" role="img" aria-label="Three stars for finishing the lesson">
+            ⭐⭐⭐
+          </div>
+          <p className="text-xl">{WELL_DONE_NEXT[outcome]}</p>
+          <Button size="lg" onClick={save}>
+            Save and go home
+          </Button>
+        </StepFrame>
+      )}
+
+      {confirmExit && (
+        <ConfirmDialog
+          title="Take a break?"
+          message="Your progress for this lesson will not be saved yet."
+          confirmLabel="Stop for now"
+          cancelLabel="Keep going"
+          onConfirm={onExit}
+          onCancel={() => setConfirmExit(false)}
+        />
+      )}
+    </div>
+  );
+};

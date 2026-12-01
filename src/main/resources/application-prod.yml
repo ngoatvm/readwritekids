@@ -1,0 +1,11 @@
+# Production profile. Activate with: --spring.profiles.active=prod
+logging:
+  level:
+    root: INFO
+    za.co.readwritekids: INFO
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false

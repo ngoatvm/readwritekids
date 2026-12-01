@@ -1,0 +1,67 @@
+# ReadWrite Kids Web App
+
+A React 18 + TypeScript web app and PWA for ReadWrite Kids, built with Vite. It mirrors the Flutter app's Milestone 1 scope and follows the ServiceMarket web app's architecture.
+
+## Tech Stack
+- **Framework**: React 18 with TypeScript
+- **Build tool**: Vite, with `vite-plugin-pwa` (injectManifest service worker)
+- **Routing**: React Router v6, lazy-loaded pages
+- **Client state**: Zustand (persisted to localStorage)
+- **Styling**: Tailwind CSS with a child-friendly palette (`tailwind.config.js`)
+- **Font**: Andika (SIL OFL), bundled locally. Single-storey "a", designed for early readers.
+- **Local storage**: the child's cache is encrypted (AES-GCM, `lib/secureStorage.ts`)
+- **Server**: axios client (envelope unwrapping, one-at-a-time token refresh across tabs), TanStack Query
+- **Testing**: Vitest + React Testing Library (set up, no tests written yet)
+
+Server state uses axios and TanStack Query, as in ServiceMarket. The server is the master copy and the browser is a cache, so a child can always learn offline and results upload later.
+
+## Project Structure
+```
+web/
+├── src/
+│   ├── components/
+│   │   ├── common/        # Button, ConfirmDialog, ParentGate, PromptBubble, GlyphButton, ...
+│   │   ├── layout/        # AppShell (tab bar), SessionGuard (one redirect rule, `lib/sessionRedirect`)
+│   │   └── lessons/       # LessonPlayer and the seven Letter A steps
+│   ├── hooks/
+│   │   ├── learner/       # useLetterAStatus
+│   │   └── lessons/       # useLater
+│   ├── lib/               # apiClient, tokenStorage, sync (outbox upload), sessionRedirect, adaptive, tracing, audio, ...
+│   ├── pages/
+│   │   ├── auth/          # Login, Register, ForgotPassword, ResetPassword, VerifyEmail
+│   │   ├── parent/        # GrownUpsPage (dashboard, sync, consent, deletion)
+│   │   ├── onboarding/    # Welcome, Consent, ChildSetup, Placement
+│   │   ├── learner/       # Home, Journey, Rewards, Profile
+│   │   └── lesson/        # LessonPage
+│   ├── stores/            # authStore, learnerStore (server-backed cache), onboardingStore
+│   ├── types/             # shared TypeScript types
+│   ├── test/              # Vitest setup
+│   ├── App.tsx            # Routes
+│   ├── main.tsx           # Entry point
+│   ├── sw.ts              # Service worker (precache)
+│   └── index.css          # Tailwind + base styles
+├── public/                # PWA icons (placeholders)
+├── index.html
+├── package.json
+├── tailwind.config.js
+├── vite.config.ts
+└── vitest.config.ts
+```
+
+## Getting Started
+Start the backend on port 8080 first (see the root README). In dev, Vite proxies `/api` to it. For a deployed build set `VITE_API_BASE_URL` (see `.env.example`).
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # typecheck + production build
+npm run lint
+npm test           # Vitest (no tests yet)
+```
+
+## Notes
+- Sound uses the browser's text-to-speech. Recorded en-ZA audio replaces it later.
+- PWA icons in `public/` are placeholders.
+- Tests go next to the code as `*.test.ts(x)`, as in ServiceMarket.
+- The child's cached profile and results are in localStorage (`learner-storage`), encrypted with a non-extractable key held in IndexedDB. Tokens are in `auth-tokens`. See `docs/SECURITY_AND_PRIVACY.md` for the trade-off.
+- Password reset links open `/reset-password?token=...` and email confirmation links open `/verify-email?token=...` in this app.
+- Several children per account: the picker is on the Me tab (when there is more than one child) and in the grown-ups area, where a child can also be added.
