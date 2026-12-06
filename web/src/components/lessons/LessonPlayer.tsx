@@ -3,9 +3,13 @@ import { Button } from '../common/Button';
 import { ConfirmDialog } from '../common/ConfirmDialog';
 import { PromptBubble } from '../common/PromptBubble';
 import { lessonOutcome } from '../../lib/adaptive';
+import type { Cue } from '../../lib/audio';
 import type { Lesson } from '../../lib/lessons';
 import { lessonCues, wellDoneText } from '../../lib/letters';
 import { readingCues, readingWellDone } from '../../lib/reading';
+import { writingCues, writingWellDone } from '../../lib/writing';
+import { SpellStep } from './reading/SpellStep';
+import { playCues, playWellDone, popStepId, type PlayGame } from '../../lib/playGame';
 import { BlendStep } from './reading/BlendStep';
 import { FindStep } from './reading/FindStep';
 import { ModelStep } from './reading/ModelStep';
@@ -39,11 +43,54 @@ interface PlayerStep {
 }
 
 /** The steps of a lesson, with their content bound in. */
-function stepsFor(lesson: Lesson): { steps: PlayerStep[]; celebrate: ReturnType<typeof readingCues>['celebrate'] } {
+function stepsFor(lesson: Lesson | PlayGame): { steps: PlayerStep[]; celebrate: Cue } {
+  if (lesson.kind === 'play') {
+    const cues = playCues();
+    return {
+      steps: [
+        {
+          id: 'welcome',
+          render: (d) => (
+            <StepFrame>
+              <PromptBubble cue={cues.welcome} />
+              <div className="text-8xl" aria-hidden="true">
+                🦉🎈
+              </div>
+              <Button size="lg" onClick={() => d({ items: 0, errors: 0, hints: 0 })}>
+                Let's play ▶
+              </Button>
+            </StepFrame>
+          ),
+        },
+        ...lesson.letters.map((l) => {
+          const c = lessonCues(l);
+          return { id: popStepId(l), render: (d: (r: StepOutput) => void) => <PlayStep lesson={l} cues={c} onDone={d} /> };
+        }),
+      ],
+      celebrate: cues.celebrate,
+    };
+  }
   if (lesson.kind === 'letter') {
     const cues = lessonCues(lesson);
     return {
       steps: LETTER_STEPS.map(({ id, C }) => ({ id, render: (d) => <C lesson={lesson} cues={cues} onDone={d} /> })),
+      celebrate: cues.celebrate,
+    };
+  }
+  if (lesson.kind === 'writing') {
+    const cues = writingCues();
+    return {
+      steps: lesson.steps.map((id) => ({
+        id,
+        render: (d) =>
+          id === 'spell' ? (
+            <SpellStep lesson={lesson} cues={cues} onDone={d} />
+          ) : id === 'model' ? (
+            <ModelStep lesson={lesson} cues={cues} onDone={d} />
+          ) : (
+            <ReadingWelcomeStep lesson={lesson} cues={cues} onDone={d} />
+          ),
+      })),
       celebrate: cues.celebrate,
     };
   }
@@ -58,7 +105,7 @@ function stepsFor(lesson: Lesson): { steps: PlayerStep[]; celebrate: ReturnType<
 }
 
 interface LessonPlayerProps {
-  lesson: Lesson;
+  lesson: Lesson | PlayGame;
   childId: string;
   onExit: () => void;
   onFinish: (attempt: LessonAttempt) => void;
@@ -127,7 +174,13 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({ lesson, childId, onE
           <div className="animate-pop text-6xl motion-reduce:animate-none" role="img" aria-label="Three stars for finishing the lesson">
             ⭐⭐⭐
           </div>
-          <p className="text-xl">{lesson.kind === 'letter' ? wellDoneText(lesson, outcome) : readingWellDone(outcome)}</p>
+          <p className="text-xl">{lesson.kind === 'letter'
+              ? wellDoneText(lesson, outcome)
+              : lesson.kind === 'reading'
+                ? readingWellDone(outcome)
+                : lesson.kind === 'writing'
+                  ? writingWellDone(outcome)
+                  : playWellDone(outcome)}</p>
           <Button size="lg" onClick={save}>
             Save and go home
           </Button>

@@ -25,7 +25,7 @@ export default function JourneyPage() {
                 onClick={() => navigate(`/lesson/${p.lesson.id}`)}
                 aria-label={locked ? `${name}. Locked. Finish ${before} first.` : `${name}. Open lesson.`}
                 className={`relative h-24 w-24 rounded-full text-3xl font-bold text-white shadow-card focus:outline-none focus-visible:ring-4 focus-visible:ring-sun-400 ${
-                  locked ? 'bg-[#c7d0ea]' : started ? 'bg-success-500' : p.lesson.kind === 'reading' ? 'bg-teal-600' : 'bg-primary-600'
+                  locked ? 'bg-[#c7d0ea]' : started ? 'bg-success-500' : p.lesson.kind === 'letter' ? 'bg-primary-600' : 'bg-teal-600'
                 } ${current ? 'outline outline-[6px] outline-sun-400' : ''}`}
               >
                 {lessonBadge(p.lesson)}

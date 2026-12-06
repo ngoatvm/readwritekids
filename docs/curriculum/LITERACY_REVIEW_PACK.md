@@ -16,6 +16,7 @@ Estimated reading time: 2 to 3 hours.
 |---|---|---|
 | Skill map: 153 skills in 8 stages, with prerequisites, ages, decodable word lists, tricky words | [SKILL_MAP.md](SKILL_MAP.md) | Generated from `src/main/resources/curriculum/skill-map-v1.json`. Easier to read than the JSON. |
 | Lesson template (10 parts) and adaptation rules | `SKILL_MAP.md`, sections "Lesson template" and "Adaptation rules" | Rules are the same on the server and in both apps. |
+| The spelling lesson and the letter pop game | `SKILL_MAP.md` "Lessons: first spelling and the letter pop game" | Spell by choosing letters; review game. |
 | The two reading lessons (blending) | `SKILL_MAP.md` "Lessons: first reading" | Model, blend (pictures), find the word. |
 | The six built lessons, letters a s t p i n | `SKILL_MAP.md` "Lessons: letter set 1", and the spoken and written prompts in the next section of this pack | Each has seven steps: welcome, meet, hear, identify, trace, word, play. |
 | Wording shown to grown-ups | Next sections of this pack | Dashboard labels, recommendations, home tips. |
@@ -51,6 +52,15 @@ Estimated reading time: 2 to 3 hours.
 | E3 | Are the picture words clear: tap 🚰, pin 📌, pan 🍳, nap 😴? Nap may be read as "sleep". | `read-cvc-1` blend step | |
 | E4 | The model says each sound, then the word ("s - a - t ... sat"). Should sounds be stretched and joined (continuous blending, "sssaaat") rather than separated? | Model step, voice recording brief | |
 | E5 | Is VC (at, in) before CVC the right first step, and are four rounds per step about right for ages 4 to 6? | Both reading lessons | |
+
+### F. First spelling and review game
+
+| # | Question | Where it matters | Decision |
+|---|---|---|---|
+| F1 | Spelling is choosing letter tiles, not writing them. Is that right as a first step, before handwriting the word? | `write-cvc-1` | |
+| F2 | The child must pick the letters in order, and a wrong letter is gently refused. Should any order be accepted, with checking at the end? | Spell step | |
+| F3 | Is spelling right after reading three-sound words, or should it run alongside reading? | Journey | |
+| F4 | The pop game reviews at most three letters, chosen by review schedule. Is three right, and should it also include sounds (hear a sound, pop the letter)? | Play tile | |
 
 ### C. Handwriting
 
@@ -109,7 +119,7 @@ An earlier product brief used the labels "emerging, developing, demonstrated". T
 ## Out of scope for this review
 
 - Privacy notice wording needs legal review (POPIA), not literacy review.
-- The recorded voice for audio is not made yet. The app uses the device's text-to-speech. The reviewer's answers to B1 become the brief for the voice recording.
+- The recorded voice for audio is not made yet. The app uses the device's text-to-speech. The reviewer's answers to B1 and E4 complete the voice brief (`docs/audio/VOICE_RECORDING_BRIEF.md`, with every line in `docs/audio/RECORDING_SCRIPT.md`).
 - Languages other than English. Other African languages get their own letter-sound and decoding skills in separate maps with the same strand structure.
 
 ## How a decision gets applied

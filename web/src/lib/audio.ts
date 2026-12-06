@@ -1,3 +1,5 @@
+import { RECORDED_AUDIO } from './recordedAudio';
+
 export interface Cue {
   id: string;
   text: string; // on-screen caption
@@ -30,19 +32,41 @@ function pickVoice(): SpeechSynthesisVoice | undefined {
   );
 }
 
-/** Plays a cue. Resolves when finished (or immediately if muted/unavailable). */
+/** The recorded file for a cue, if there is one. */
+export function recordedSrc(cue: Cue): string | undefined {
+  if (cue.src) return cue.src;
+  const file = RECORDED_AUDIO[cue.id];
+  return file ? `/audio/en-ZA/${file}` : undefined;
+}
+
+/**
+ * Plays a cue: the recorded file when one exists, otherwise text-to-speech. Resolves when
+ * finished (or immediately if muted or unavailable). A file that fails to play falls back to
+ * text-to-speech, so a missing recording never leaves the child without instructions.
+ */
 export function say(cue: Cue): Promise<void> {
   stop();
   if (muted) return Promise.resolve();
-  if (cue.src) {
+  const src = recordedSrc(cue);
+  if (src) {
     return new Promise((resolve) => {
-      const a = new Audio(cue.src);
+      const a = new Audio(src);
       current = a;
+      let fellBack = false;
+      const fallBack = () => {
+        if (fellBack || current !== a) return;
+        fellBack = true;
+        void speak(cue).then(resolve);
+      };
       a.onended = () => resolve();
-      a.onerror = () => resolve();
-      a.play().catch(() => resolve());
+      a.onerror = fallBack;
+      a.play().catch(fallBack);
     });
   }
+  return speak(cue);
+}
+
+function speak(cue: Cue): Promise<void> {
   if (!('speechSynthesis' in window)) return Promise.resolve();
   return new Promise((resolve) => {
     const u = new SpeechSynthesisUtterance(cue.speak ?? cue.text);

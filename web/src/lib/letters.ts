@@ -89,7 +89,11 @@ export const skillsOf = (l: LetterLesson) => ({
 
 const cap = (w: string) => w.charAt(0).toUpperCase() + w.slice(1);
 
-/** Everything the lesson says. `text` is the caption and the text-to-speech fallback. */
+/**
+ * Everything the lesson says. `text` is the caption and the text-to-speech fallback.
+ * Each id names exactly one spoken line, so it is also the recording's file name
+ * (see docs/audio/VOICE_RECORDING_BRIEF.md). Lines that differ by letter start with the lesson id.
+ */
 export function lessonCues(l: LetterLesson) {
   const U = l.upper;
   const s = l.lower;
@@ -97,31 +101,31 @@ export function lessonCues(l: LetterLesson) {
   const w = l.exampleWord.word;
   const c = (id: string, text: string, speak?: string): Cue => ({ id, text, ...(speak ? { speak } : {}) });
   return {
-    welcome: c('welcome', "Hello! I'm Ollie the owl. Today we will learn a new letter!"),
-    meetIntro: c('meetIntro', 'Tap each letter to meet it.'),
-    upper: c('upper', `This is capital ${U}.`),
-    lower: c('lower', `This is small ${s}.`),
-    meetDone: c('meetDone', `Great! Capital ${U} and small ${s} are the same letter.`),
-    hearIntro: c('hearIntro', `The letter ${s} makes the sound "${s}", like at the start of ${w}. Tap to listen.`),
-    sound: c('sound', `${s}, ${s}, ${w}`, `${say}. ${say}. ${w}.`),
-    hearSay: c('hearSay', `Now you say it: "${s}"! Tap when you have said it.`),
-    identifyUpper: c('identifyUpper', `Can you find capital ${U}?`),
-    identifyLower: c('identifyLower', `Can you find small ${s}?`),
-    identifyHint: c('identifyHint', 'Here is a hint. Look at the glowing letter!'),
+    welcome: c('letters.welcome', "Hello! I'm Ollie the owl. Today we will learn a new letter!"),
+    meetIntro: c('letters.meetIntro', 'Tap each letter to meet it.'),
+    upper: c(`${l.id}.upper`, `This is capital ${U}.`),
+    lower: c(`${l.id}.lower`, `This is small ${s}.`),
+    meetDone: c(`${l.id}.meetDone`, `Great! Capital ${U} and small ${s} are the same letter.`),
+    hearIntro: c(`${l.id}.hearIntro`, `The letter ${s} makes the sound "${s}", like at the start of ${w}. Tap to listen.`),
+    sound: c(`${l.id}.sound`, `${s}, ${s}, ${w}`, `${say}. ${say}. ${w}.`),
+    hearSay: c(`${l.id}.hearSay`, `Now you say it: "${s}"! Tap when you have said it.`),
+    identifyUpper: c(`${l.id}.identifyUpper`, `Can you find capital ${U}?`),
+    identifyLower: c(`${l.id}.identifyLower`, `Can you find small ${s}?`),
+    identifyHint: c('letters.identifyHint', 'Here is a hint. Look at the glowing letter!'),
     tryAgain: c('tryAgain', "Nearly! Let's look again."),
     good: c('good', 'Yes! Well done!'),
-    traceUpper: c('traceUpper', `Trace capital ${U}. Start at the big dot.`),
-    traceLower: c('traceLower', `Now trace small ${s}. Start at the big dot.`),
-    traceHelp: c('traceHelp', 'Watch the dot show the way, then you try.'),
-    traceDone: c('traceDone', 'Lovely tracing!'),
-    wordIntro: c('wordIntro', `${cap(w)} starts with the sound "${s}". ${cap(w)}!`, `${cap(w)}. ${cap(w)} starts with ${say}.`),
-    wordAsk: c('wordAsk', `Which picture starts with the sound "${s}"?`, `Which picture starts with ${say}, ${say}, ${w}?`),
-    wordWrong: c('wordWrong', `That's a different sound. Listen: ${s}, ${s}, ${w}.`, `${say}. ${say}. ${w}.`),
-    playIntro: c('playIntro', `Pop every ${U} and ${s} you can find! There is no hurry.`),
-    playWrong: c('playWrong', `That's a different letter. Keep looking for ${U} or ${s}.`),
-    playDone: c('playDone', 'You found them all!'),
+    traceUpper: c(`${l.id}.traceUpper`, `Trace capital ${U}. Start at the big dot.`),
+    traceLower: c(`${l.id}.traceLower`, `Now trace small ${s}. Start at the big dot.`),
+    traceHelp: c('letters.traceHelp', 'Watch the dot show the way, then you try.'),
+    traceDone: c('letters.traceDone', 'Lovely tracing!'),
+    wordIntro: c(`${l.id}.wordIntro`, `${cap(w)} starts with the sound "${s}". ${cap(w)}!`, `${cap(w)}. ${cap(w)} starts with ${say}.`),
+    wordAsk: c(`${l.id}.wordAsk`, `Which picture starts with the sound "${s}"?`, `Which picture starts with ${say}, ${say}, ${w}?`),
+    wordWrong: c(`${l.id}.wordWrong`, `That's a different sound. Listen: ${s}, ${s}, ${w}.`, `${say}. ${say}. ${w}.`),
+    playIntro: c(`${l.id}.playIntro`, `Pop every ${U} and ${s} you can find! There is no hurry.`),
+    playWrong: c(`${l.id}.playWrong`, `That's a different letter. Keep looking for ${U} or ${s}.`),
+    playDone: c('letters.playDone', 'You found them all!'),
     pop: c('pop', '', 'Pop!'),
-    celebrate: c('celebrate', `You learned the letter ${U}! Well done!`),
+    celebrate: c(`${l.id}.celebrate`, `You learned the letter ${U}! Well done!`),
   };
 }
 

@@ -29,6 +29,7 @@ const START_REASON = {
   first: 'A short first lesson: meet the letter, hear its sound, and learn to write it.',
   letter: 'The next letter. A short lesson: meet the letter, hear its sound, and learn to write it.',
   reading: 'The next step: putting letter sounds together to read short words, using only letters already learned.',
+  writing: 'The next step: hearing the sounds in a short word and choosing a letter for each one (spelling).',
 };
 
 export function recommendNext(d: DashboardData): Recommendation {
@@ -83,6 +84,9 @@ export function homePracticeTips(d: DashboardData): string[] {
   }
   if (strands.has('blending-decoding') || next.kind === 'reading') {
     tips.push('Say the sounds of a short word slowly, like s-a-t, and ask your child to say the whole word.');
+  }
+  if (strands.has('spelling') || next.kind === 'writing') {
+    tips.push('Say a short word like "pin" and ask your child which sounds they hear, then write the letters together.');
   }
   tips.push('Read a picture book together for ten minutes and talk about the pictures.');
   return tips;

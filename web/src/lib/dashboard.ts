@@ -1,4 +1,5 @@
 import { READING_LESSONS } from './reading';
+import { WRITING_LESSONS } from './writing';
 import type { Outcome, SkillLevel } from '../types';
 
 export interface DashboardSkill {
@@ -31,8 +32,9 @@ export const dueForReview = (d: DashboardData) => d.skills.filter((s) => s.revie
 
 export const lessonName = (id: string) => {
   if (id.startsWith('letter-')) return `Letter ${id.slice(7).toUpperCase()}`;
-  const reading = READING_LESSONS.find((l) => l.id === id);
-  return reading ? reading.name.charAt(0).toUpperCase() + reading.name.slice(1) : id;
+  if (id === 'play-letters') return 'Letter pop game';
+  const word = [...READING_LESSONS, ...WRITING_LESSONS].find((l) => l.id === id);
+  return word ? word.name.charAt(0).toUpperCase() + word.name.slice(1) : id;
 };
 
 /** Readable title for a skill id when the server's title is not available (offline). */
@@ -45,6 +47,7 @@ export function localSkillTitle(id: string): string {
   }
   if (id === 'bd-blend-vc') return 'Blend two-sound words';
   if (id === 'bd-blend-cvc-1') return 'Blend three-sound words (set 1)';
+  if (id === 'sp-segment-cvc') return 'Spell three-sound words';
   return id.replace(/-/g, ' ');
 }
 
@@ -53,6 +56,7 @@ export function localSkillStrand(id: string): string {
   if (id.startsWith('letter-sound')) return 'letter-sounds';
   if (id.startsWith('letter-formation')) return 'handwriting';
   if (id.startsWith('bd-')) return 'blending-decoding';
+  if (id.startsWith('sp-')) return 'spelling';
   return 'unknown';
 }
 

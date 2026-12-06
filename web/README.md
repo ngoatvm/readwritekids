@@ -22,11 +22,11 @@ web/
 │   ├── components/
 │   │   ├── common/        # Button, ConfirmDialog, ParentGate, PromptBubble, GlyphButton, ...
 │   │   ├── layout/        # AppShell (tab bar), SessionGuard (one redirect rule, `lib/sessionRedirect`)
-│   │   └── lessons/       # LessonPlayer, the seven letter steps, and reading/ (model, blend, find)
+│   │   └── lessons/       # LessonPlayer, the seven letter steps, and reading/ (model, blend, find, spell)
 │   ├── hooks/
 │   │   ├── learner/       # useLessonProgress
 │   │   └── lessons/       # useLater
-│   ├── lib/               # lessons, letters, reading (lesson content), lessonProgress (unlock and next-lesson rules), adaptive, tracing, apiClient, sync, ...
+│   ├── lib/               # lessons, letters, reading, writing, playGame (lesson content), lessonProgress (unlock and next-lesson rules), audio + recordedAudio, adaptive, tracing, apiClient, sync, ...
 │   ├── pages/
 │   │   ├── auth/          # Login, Register, ForgotPassword, ResetPassword, VerifyEmail
 │   │   ├── parent/        # GrownUpsPage (dashboard, sync, consent, deletion)
@@ -67,3 +67,5 @@ npm test           # Vitest (no tests yet)
 - Several children per account: the picker is on the Me tab (when there is more than one child) and in the grown-ups area, where a child can also be added.
 - Lessons: six letters (a s t p i n) at `/lesson/:lessonId`. Content is in `lib/letters.ts` and the tracing shapes in `lib/tracing.ts`. Both must match the Flutter app's `letters.dart` and `tracing.dart` exactly (see `.kiro/steering/web-flutter-parity.md`).
 - Reading: two blending lessons (`read-vc`, `read-cvc-1`) after the letters, content in `lib/reading.ts`, must match the Flutter app's `reading.dart`.
+- Writing (`lib/writing.ts`) and the letter pop game (`lib/playGame.ts`) behind the Write and Play tiles, matching the Flutter app.
+- Recorded voice: `lib/recordedAudio.ts` lists files in `public/audio/en-ZA/` (written by `scripts/audio/sync_recordings.py`). Lines without a file use text-to-speech. See `docs/audio/VOICE_RECORDING_BRIEF.md`.

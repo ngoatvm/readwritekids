@@ -548,6 +548,100 @@
         "maxHints": 2,
         "note": "Per skill, in one session. Listening-only steps give no evidence."
       }
+    },
+    {
+      "id": "write-cvc-1",
+      "title": "Spelling: three-sound words",
+      "status": "prototype",
+      "objective": "Hears a three-sound word, says its sounds, and picks a letter for each sound, using only letters a, s, t, p, i and n.",
+      "prerequisites": [
+        "read-cvc-1"
+      ],
+      "words": [
+        "sat",
+        "pin",
+        "tap",
+        "pan",
+        "sit"
+      ],
+      "steps": [
+        {
+          "id": "welcome",
+          "evidenceSkills": []
+        },
+        {
+          "id": "model",
+          "evidenceSkills": []
+        },
+        {
+          "id": "spell",
+          "evidenceSkills": [
+            "sp-segment-cvc"
+          ]
+        }
+      ],
+      "completionCriteria": {
+        "minAccuracy": 0.8,
+        "maxHints": 2,
+        "note": "Per skill, in one session. Listening-only steps give no evidence."
+      }
+    },
+    {
+      "id": "play-letters",
+      "title": "Letter pop game",
+      "status": "prototype",
+      "objective": "Review game: pops capital and small letters the child has already learned. Letters due for review come first.",
+      "prerequisites": [
+        "letter-a"
+      ],
+      "reviewOnly": true,
+      "steps": [
+        {
+          "id": "welcome",
+          "evidenceSkills": []
+        },
+        {
+          "id": "pop-a",
+          "evidenceSkills": [
+            "letter-recognition-A"
+          ]
+        },
+        {
+          "id": "pop-s",
+          "evidenceSkills": [
+            "letter-recognition-S"
+          ]
+        },
+        {
+          "id": "pop-t",
+          "evidenceSkills": [
+            "letter-recognition-T"
+          ]
+        },
+        {
+          "id": "pop-p",
+          "evidenceSkills": [
+            "letter-recognition-P"
+          ]
+        },
+        {
+          "id": "pop-i",
+          "evidenceSkills": [
+            "letter-recognition-I"
+          ]
+        },
+        {
+          "id": "pop-n",
+          "evidenceSkills": [
+            "letter-recognition-N"
+          ]
+        }
+      ],
+      "completionCriteria": {
+        "minAccuracy": 0.8,
+        "maxHints": 2,
+        "note": "Per skill, in one session. Listening-only steps give no evidence."
+      }
     }
   ],
   "skills": [
@@ -2691,7 +2785,7 @@
         "letter-formation-N"
       ],
       "ageBand": "5-6",
-      "status": "planned"
+      "status": "prototype"
     },
     {
       "id": "sp-tricky-set-1",

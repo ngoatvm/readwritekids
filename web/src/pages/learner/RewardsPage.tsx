@@ -2,8 +2,8 @@ import { useLessonProgress } from '../../hooks/learner/useLessonProgress';
 import { isStarted } from '../../lib/lessonProgress';
 
 /**
- * Stickers for effort and finishing: one per letter practised, a tracing star, and a reading
- * star. Nothing is ever taken away.
+ * Stickers for effort and finishing: one per letter practised, a tracing star, a reading star
+ * and a spelling star. Nothing is ever taken away.
  */
 export default function RewardsPage() {
   const { progress } = useLessonProgress();
@@ -21,6 +21,12 @@ export default function RewardsPage() {
       icon: '📖',
       label: 'Word reader',
       got: progress.some((p) => p.lesson.kind === 'reading' && isStarted(p)),
+    },
+    {
+      id: 'write',
+      icon: '🖍️',
+      label: 'Word speller',
+      got: progress.some((p) => p.lesson.kind === 'writing' && isStarted(p)),
     },
   ];
   return (

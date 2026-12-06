@@ -30,7 +30,8 @@ export default defineConfig({
         ],
       },
       injectManifest: {
-        globPatterns: ['**/*.{js,css,html,svg,ico,woff2,woff,png}'],
+        // mp3: recorded voice, so lessons sound right offline too.
+        globPatterns: ['**/*.{js,css,html,svg,ico,woff2,woff,png,mp3}'],
       },
       devOptions: {
         enabled: false, // Disable in dev to avoid caching issues

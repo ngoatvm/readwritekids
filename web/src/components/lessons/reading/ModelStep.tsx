@@ -5,11 +5,11 @@ import { say } from '../../../lib/audio';
 import { modelCue } from '../../../lib/reading';
 import { StepFrame } from '../StepFrame';
 import { NO_EVIDENCE } from '../types';
-import type { ReadingStepProps } from './types';
+import type { WordStepProps } from './types';
 import { WordTiles } from './WordTiles';
 
-/** Reading step 2: Ollie models blending. Tap a word to hear its sounds, then the word. No evidence. */
-export const ModelStep: React.FC<ReadingStepProps> = ({ lesson, cues, onDone }) => {
+/** Reading and writing step 2: Ollie models a word sound by sound. Tap a word to hear its sounds, then the word. No evidence. */
+export const ModelStep: React.FC<WordStepProps> = ({ lesson, cues, onDone }) => {
   const [heard, setHeard] = useState<string[]>([]);
   const all = lesson.modelWords.every((w) => heard.includes(w));
   return (

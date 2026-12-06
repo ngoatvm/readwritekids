@@ -82,15 +82,15 @@ export function soundOf(letter: string): string {
 export function readingCues() {
   const c = (id: string, text: string, speak?: string): Cue => ({ id, text, ...(speak ? { speak } : {}) });
   return {
-    welcome: c('welcome', "Hello! I'm Ollie the owl. Today we will read some words!"),
-    modelIntro: c('modelIntro', 'Listen to Ollie read. Tap each word to hear its sounds, then the whole word.'),
-    modelDone: c('modelDone', 'Say the sounds, then say them fast. That is reading!'),
-    blendIntro: c('blendIntro', 'Tap each letter to hear its sound. Then find the picture.'),
-    blendWrong: c('blendWrong', 'Nearly! Say the sounds again.'),
-    findHint: c('findHint', 'Here is a hint. Look at the glowing word!'),
+    welcome: c('reading.welcome', "Hello! I'm Ollie the owl. Today we will read some words!"),
+    modelIntro: c('reading.modelIntro', 'Listen to Ollie read. Tap each word to hear its sounds, then the whole word.'),
+    modelDone: c('reading.modelDone', 'Say the sounds, then say them fast. That is reading!'),
+    blendIntro: c('reading.blendIntro', 'Tap each letter to hear its sound. Then find the picture.'),
+    blendWrong: c('reading.blendWrong', 'Nearly! Say the sounds again.'),
+    findHint: c('reading.findHint', 'Here is a hint. Look at the glowing word!'),
     tryAgain: c('tryAgain', "Nearly! Let's look again."),
     good: c('good', 'Yes! Well done!'),
-    celebrate: c('celebrate', 'You read some words! Well done!'),
+    celebrate: c('reading.celebrate', 'You read some words! Well done!'),
   };
 }
 

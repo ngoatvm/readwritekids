@@ -275,6 +275,17 @@ Two blending lessons follow the letters and unlock in the same way. They use onl
 
 Content lives in `web/src/lib/reading.ts` and `flutter_app/lib/features/lessons/data/reading.dart`, which must match.
 
+## Lessons: first spelling and the letter pop game (prototype)
+
+| Lesson | Skill | Steps (evidence) | Content |
+|---|---|---|---|
+| `write-cvc-1` Spelling three-sound words | `sp-segment-cvc` | welcome, model, spell (`sp-segment-cvc`) | Model: sit. Spell: sat, pin, tap, pan. Each round offers the word's letters plus two others. |
+| `play-letters` Letter pop game (review, not on the Journey) | `letter-recognition-X` per letter | welcome, then `pop-a` ... `pop-n` (each gives evidence for that letter's recognition) | Up to three letters already practised: due for review first, then needing practice, then the rest. |
+
+- **Spell:** Ollie says the word ("Spell the word sat"). The child taps a letter for each sound, in order. A right letter fills the next box and says its sound. After two wrong letters, Ollie says the word sound by sound and the next right letter glows (a hint).
+- Spelling unlocks after the reading lessons. The pop game opens once any letter has been practised.
+- Content lives in `web/src/lib/writing.ts`, `web/src/lib/playGame.ts` and their Flutter twins `writing.dart` and `play_game.dart`.
+
 ## Questions for the literacy specialist
 
 1. Is the letter-sound order (a s t p i n / m d g o c k / e u r h b f l / j v w x y z, then digraphs) right for South African learners, and how does it line up with CAPS Grade R and Grade 1 home-language requirements?

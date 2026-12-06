@@ -5,12 +5,13 @@ import { nextLessonTitle } from '../../lib/lessonProgress';
 import { lessonBadge } from '../../lib/lessons';
 import { wellDoneText } from '../../lib/letters';
 import { readingWellDone } from '../../lib/reading';
+import { writingWellDone } from '../../lib/writing';
 import { useLearnerStore } from '../../stores/learnerStore';
 
 export default function HomePage() {
   const navigate = useNavigate();
   const child = useLearnerStore((s) => s.child)!;
-  const { progress, next, nextReading } = useLessonProgress();
+  const { progress, next, nextReading, nextWriting, playGame } = useLessonProgress();
   const title = nextLessonTitle(next);
   const shown = progress.find((p) => p.lesson.id === next.lesson.id)!;
   // Under the card: how the suggested lesson went last time. Nothing for a new lesson.
@@ -20,7 +21,9 @@ export default function HomePage() {
       ? null
       : next.lesson.kind === 'letter'
         ? wellDoneText(next.lesson, outcome)
-        : readingWellDone(outcome);
+        : next.lesson.kind === 'reading'
+          ? readingWellDone(outcome)
+          : writingWellDone(outcome);
   const tiles = [
     { icon: '🧩', label: 'Learn', to: '/journey', note: null },
     {
@@ -29,8 +32,13 @@ export default function HomePage() {
       to: nextReading ? `/lesson/${nextReading.lesson.id}` : null,
       note: 'Learn the letters first',
     },
-    { icon: '✏️', label: 'Write', to: null, note: 'Soon' },
-    { icon: '🎈', label: 'Play', to: null, note: 'Soon' },
+    {
+      icon: '✏️',
+      label: 'Write',
+      to: nextWriting ? `/lesson/${nextWriting.lesson.id}` : null,
+      note: 'Learn to read words first',
+    },
+    { icon: '🎈', label: 'Play', to: playGame ? `/lesson/${playGame.id}` : null, note: 'Learn a letter first' },
   ];
   return (
     <>
