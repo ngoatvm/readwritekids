@@ -39,6 +39,16 @@ export const WRITING_LESSONS: WritingLesson[] = [
     modelWords: ['sit'],
     spellRounds: [spell('sat', 'p', 'n'), spell('pin', 't', 's'), spell('tap', 's', 'i'), spell('pan', 'i', 't')],
   },
+  {
+    kind: 'writing',
+    id: 'write-cvc-2',
+    name: 'spelling more three-sound words',
+    badge: '🖍️',
+    skill: 'sp-segment-cvc',
+    steps: ['welcome', 'model', 'spell'],
+    modelWords: ['mat'],
+    spellRounds: [spell('dog', 'a', 't'), spell('cat', 'o', 'k'), spell('map', 'd', 'i'), spell('kid', 'o', 's')],
+  },
 ];
 
 /** Everything a writing lesson says. `text` is the caption and the text-to-speech fallback. */

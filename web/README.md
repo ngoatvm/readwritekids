@@ -55,7 +55,9 @@ npm install
 npm run dev        # http://localhost:5173
 npm run build      # typecheck + production build
 npm run lint
-npm test           # Vitest (no tests yet)
+npm test           # Vitest: curriculum match, rules, scoring, parity snapshot
+npm run parity:update  # after the same change in both apps: rewrite both parity snapshots
+npm run audio:script   # rewrite the recording script in docs/audio/
 ```
 
 ## Notes
@@ -65,7 +67,9 @@ npm test           # Vitest (no tests yet)
 - The child's cached profile and results are in localStorage (`learner-storage`), encrypted with a non-extractable key held in IndexedDB. Tokens are in `auth-tokens`. See `docs/SECURITY_AND_PRIVACY.md` for the trade-off.
 - Password reset links open `/reset-password?token=...` and email confirmation links open `/verify-email?token=...` in this app.
 - Several children per account: the picker is on the Me tab (when there is more than one child) and in the grown-ups area, where a child can also be added.
-- Lessons: six letters (a s t p i n) at `/lesson/:lessonId`. Content is in `lib/letters.ts` and the tracing shapes in `lib/tracing.ts`. Both must match the Flutter app's `letters.dart` and `tracing.dart` exactly (see `.kiro/steering/web-flutter-parity.md`).
-- Reading: two blending lessons (`read-vc`, `read-cvc-1`) after the letters, content in `lib/reading.ts`, must match the Flutter app's `reading.dart`.
+- Lessons: twelve letters (set 1: a s t p i n, set 2: m d g o c k) at `/lesson/:lessonId`. Content is in `lib/letters.ts` and the tracing shapes in `lib/tracing.ts`. Both must match the Flutter app's `letters.dart` and `tracing.dart` exactly (see `.kiro/steering/web-flutter-parity.md`).
+- Reading: three blending lessons (`read-vc`, `read-cvc-1` after set 1, `read-cvc-2` after set 2), content in `lib/reading.ts`, must match the Flutter app's `reading.dart`.
 - Writing (`lib/writing.ts`) and the letter pop game (`lib/playGame.ts`) behind the Write and Play tiles, matching the Flutter app.
 - Recorded voice: `lib/recordedAudio.ts` lists files in `public/audio/en-ZA/` (written by `scripts/audio/sync_recordings.py`). Lines without a file use text-to-speech. See `docs/audio/VOICE_RECORDING_BRIEF.md`.
+- Teaching order is explicit in `ALL_LESSONS` (`lib/lessons.ts`) and must match the curriculum prerequisites (a test checks this).
+- `src/lib/parity/lessonContent.ts` builds the content compared with `src/test/parity/lesson-content.json`. The Flutter app checks the same snapshot.

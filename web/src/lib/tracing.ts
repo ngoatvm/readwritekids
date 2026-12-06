@@ -69,6 +69,28 @@ export const LETTER_FORMS: Record<string, LetterForm> = {
   i: { id: 'i', strokes: [line(50, 40, 50, 82), line(50, 20, 50, 27)] },
   N: { id: 'N', strokes: [line(24, 12, 24, 88), line(24, 12, 76, 88), line(76, 88, 76, 12)] },
   n: { id: 'n', strokes: [line(32, 36, 32, 82), { pts: pts(32, 52, 36, 42, 44, 37, 54, 36, 62, 39, 67, 46, 68, 55, 68, 82) }] },
+  // Letter set 2
+  M: { id: 'M', strokes: [line(24, 88, 24, 12), line(24, 12, 50, 60), line(50, 60, 76, 12), line(76, 12, 76, 88)] },
+  m: {
+    id: 'm',
+    strokes: [
+      line(24, 36, 24, 82),
+      { pts: pts(24, 50, 28, 41, 34, 37, 41, 38, 46, 44, 48, 52, 48, 82) },
+      { pts: pts(48, 52, 52, 42, 58, 37, 65, 38, 70, 44, 72, 52, 72, 82) },
+    ],
+  },
+  D: { id: 'D', strokes: [line(26, 12, 26, 88), { pts: [{ x: 26, y: 12 }, ...arc(50, 50, 38, 90, -90), { x: 26, y: 88 }] }] },
+  // Single-storey d: the circle of a, then a tall stem from the top.
+  d: { id: 'd', strokes: [{ pts: arc(45, 55, 26, 45, 405) }, line(71, 12, 71, 81)] },
+  G: { id: 'G', strokes: [{ pts: arc(50, 50, 38, 40, 360) }, line(88, 52, 64, 52)] },
+  // Single-storey g: the circle of a, then a stem that drops below the line and hooks left.
+  g: { id: 'g', strokes: [{ pts: arc(45, 55, 26, 45, 405) }, { pts: pts(71, 29, 71, 90, 66, 97, 55, 99, 40, 96) }] },
+  O: { id: 'O', strokes: [{ pts: arc(50, 50, 38, 90, 450) }] },
+  o: { id: 'o', strokes: [{ pts: arc(50, 58, 23, 90, 450) }] },
+  C: { id: 'C', strokes: [{ pts: arc(50, 50, 38, 40, 320) }] },
+  c: { id: 'c', strokes: [{ pts: arc(50, 58, 23, 40, 320) }] },
+  K: { id: 'K', strokes: [line(26, 12, 26, 88), line(76, 12, 26, 56), line(40, 44, 78, 88)] },
+  k: { id: 'k', strokes: [line(30, 12, 30, 82), line(66, 40, 30, 64), line(44, 56, 68, 82)] },
 };
 
 export const UPPER_A = LETTER_FORMS.A;

@@ -280,11 +280,33 @@ Content lives in `web/src/lib/reading.ts` and `flutter_app/lib/features/lessons/
 | Lesson | Skill | Steps (evidence) | Content |
 |---|---|---|---|
 | `write-cvc-1` Spelling three-sound words | `sp-segment-cvc` | welcome, model, spell (`sp-segment-cvc`) | Model: sit. Spell: sat, pin, tap, pan. Each round offers the word's letters plus two others. |
-| `play-letters` Letter pop game (review, not on the Journey) | `letter-recognition-X` per letter | welcome, then `pop-a` ... `pop-n` (each gives evidence for that letter's recognition) | Up to three letters already practised: due for review first, then needing practice, then the rest. |
+| `play-letters` Letter pop game (review, not on the Journey) | `letter-recognition-X` per letter | welcome, then `pop-a` ... `pop-k`, one per built letter (each gives evidence for that letter's recognition) | Up to three letters already practised: due for review first, then needing practice, then the rest. |
 
 - **Spell:** Ollie says the word ("Spell the word sat"). The child taps a letter for each sound, in order. A right letter fills the next box and says its sound. After two wrong letters, Ollie says the word sound by sound and the next right letter glows (a hint).
 - Spelling unlocks after the reading lessons. The pop game opens once any letter has been practised.
 - Content lives in `web/src/lib/writing.ts`, `web/src/lib/playGame.ts` and their Flutter twins `writing.dart` and `play_game.dart`.
+
+## Lessons: letter set 2 (prototype)
+
+Taught after the first spelling lesson, in this order: **m, d, g, o, c, k**. They use the same seven steps and the same evidence as set 1. The full teaching order is: set 1, `read-vc`, `read-cvc-1`, `write-cvc-1`, set 2, `read-cvc-2`, `write-cvc-2`. Each lesson unlocks once the one before has been practised.
+
+| Lesson | Sound | Example word (picture) | Other pictures in the word step |
+|---|---|---|---|
+| `letter-m` Letter Mm | /m/ | moon 🌙 | sun ☀️, pig 🐷 |
+| `letter-d` Letter Dd | /d/ | dog 🐶 | cat 🐱, sun ☀️ |
+| `letter-g` Letter Gg | /g/ | goat 🐐 | fish 🐟, moon 🌙 |
+| `letter-o` Letter Oo | /ɒ/ | octopus 🐙 | cat 🐱, sun ☀️ |
+| `letter-c` Letter Cc | /k/ | cat 🐱 | dog 🐶, sun ☀️ |
+| `letter-k` Letter Kk | /k/ | kite 🪁 | fish 🐟, moon 🌙 |
+
+| Lesson | Skill | Steps (evidence) | Words |
+|---|---|---|---|
+| `read-cvc-2` Reading more three-sound words | `bd-blend-cvc-2` | welcome, model, blend (`bd-blend-cvc-2`), find (`bd-blend-cvc-2`) | Model: mat, dog. Blend (pictures): dog 🐶, cat 🐱, cap 🧢, pig 🐷. Find: mop, kid, got, dim (choices also use map, top, kit, did, pot, not, dig) |
+| `write-cvc-2` Spelling more three-sound words | `sp-segment-cvc` | welcome, model, spell (`sp-segment-cvc`) | Model: mat. Spell: dog, cat, map, kid. Each round offers the word's letters plus two others. |
+
+Lessons with words name the skill their words come from (`wordsFrom`) in the JSON. The backend checks the map when it starts and refuses to start if a word is not on that skill's decodable list, a decodable word uses a letter outside the skill's letters, a step repeats, or a lesson names an unknown skill or prerequisite.
+
+Content lives in `letters.ts`, `reading.ts`, `writing.ts` (web) and their Flutter twins, which must match.
 
 ## Questions for the literacy specialist
 

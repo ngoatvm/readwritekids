@@ -24,7 +24,10 @@ explicitly says it is for one app only. This covers features, lesson content, wo
 
 ## Before calling the work done
 
-1. Verify both apps: `npm run lint` and `npm run build` in `web/`, `flutter analyze` in `flutter_app/`.
+1. Verify both apps: `npm test`, `npm run lint` and `npm run build` in `web/`, `flutter test` and
+   `flutter analyze` in `flutter_app/`, and `mvn test` for backend changes. After an intended
+   content or rule change in both apps, run `npm run parity:update` (and `npm run audio:script` if
+   spoken lines changed) in `web/`, then run both test suites again.
 2. State in the summary what changed in each app, and anything that is deliberately different.
 3. Update docs for both (`web/README.md`, `flutter_app/README.md`, milestone docs).
 4. Commit to both repositories when asked to commit (they are separate git repositories).

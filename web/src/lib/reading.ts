@@ -43,6 +43,10 @@ export const WORD_PICTURES: Record<string, string> = {
   pin: '📌',
   pan: '🍳',
   nap: '😴',
+  dog: '🐶',
+  cat: '🐱',
+  cap: '🧢',
+  pig: '🐷',
 };
 
 const blend = (word: string, ...others: string[]): BlendRound => ({ word, choices: [word, ...others] });
@@ -70,6 +74,17 @@ export const READING_LESSONS: ReadingLesson[] = [
     modelWords: ['sat', 'pin'],
     blendRounds: [blend('tap', 'pin', 'pan'), blend('pin', 'nap', 'tap'), blend('pan', 'tap', 'nap'), blend('nap', 'pan', 'pin')],
     findRounds: [find('sit', 'sat', 'pit'), find('tin', 'pin', 'tan'), find('pat', 'pit', 'tap'), find('nip', 'nap', 'pin')],
+  },
+  {
+    kind: 'reading',
+    id: 'read-cvc-2',
+    name: 'reading more three-sound words',
+    badge: 'dog',
+    skill: 'bd-blend-cvc-2',
+    steps: ['welcome', 'model', 'blend', 'find'],
+    modelWords: ['mat', 'dog'],
+    blendRounds: [blend('dog', 'cat', 'pig'), blend('cat', 'cap', 'dog'), blend('cap', 'pig', 'cat'), blend('pig', 'dog', 'cap')],
+    findRounds: [find('mop', 'map', 'top'), find('kid', 'kit', 'did'), find('got', 'pot', 'not'), find('dim', 'dig', 'did')],
   },
 ];
 

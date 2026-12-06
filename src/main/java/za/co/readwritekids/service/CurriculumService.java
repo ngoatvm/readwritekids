@@ -59,18 +59,93 @@ public class CurriculumService {
     }
 
     private void validate() {
-        Set<String> problems = new HashSet<>();
-        lessonEvidence.forEach((lesson, steps) -> steps.values().forEach(ev -> ev.forEach(id -> {
-            if (!skills.containsKey(id)) {
-                problems.add("lesson " + lesson + " references unknown skill " + id);
-            }
-        })));
-        if (rules.reviewIntervalDays().isEmpty()) {
-            problems.add("reviewIntervalDays is empty");
-        }
+        List<String> problems = problems(map);
         if (!problems.isEmpty()) {
             throw new IllegalStateException("Invalid skill map: " + problems);
         }
+    }
+
+    /**
+     * Checks the skill map before the app accepts any results. Returns what is wrong, or an
+     * empty list. Rules:
+     * <ul>
+     *   <li>lesson ids, and step ids within a lesson, are unique;</li>
+     *   <li>every evidence skill and every prerequisite lesson exists;</li>
+     *   <li>a lesson that lists {@code words} names a {@code wordsFrom} skill, and every word is on
+     *       that skill's decodable list (so children only meet words made of taught letters);</li>
+     *   <li>the adaptation rules have review intervals.</li>
+     * </ul>
+     */
+    public static List<String> problems(JsonNode map) {
+        List<String> problems = new ArrayList<>();
+        Map<String, JsonNode> skillNodes = new HashMap<>();
+        for (JsonNode s : map.get("skills")) {
+            skillNodes.put(s.get("id").asText(), s);
+        }
+        skillNodes.forEach((id, s) -> {
+            if (s.has("allowedLetters") && s.has("decodableWords")) {
+                Set<String> letters = new HashSet<>();
+                s.get("allowedLetters").forEach(n -> letters.add(n.asText()));
+                s.get("decodableWords").forEach(n -> {
+                    for (char ch : n.asText().toCharArray()) {
+                        if (!letters.contains(String.valueOf(ch))) {
+                            problems.add("skill " + id + " word '" + n.asText() + "' uses letter " + ch
+                                    + " outside its allowed letters");
+                            break;
+                        }
+                    }
+                });
+            }
+        });
+        Set<String> lessonIds = new HashSet<>();
+        for (JsonNode l : map.get("lessons")) {
+            String id = l.get("id").asText();
+            if (!lessonIds.add(id)) {
+                problems.add("duplicate lesson id " + id);
+            }
+        }
+        for (JsonNode l : map.get("lessons")) {
+            String lesson = l.get("id").asText();
+            Set<String> stepIds = new HashSet<>();
+            for (JsonNode st : l.get("steps")) {
+                String step = st.get("id").asText();
+                if (!stepIds.add(step)) {
+                    problems.add("lesson " + lesson + " repeats step " + step);
+                }
+                st.get("evidenceSkills").forEach(n -> {
+                    if (!skillNodes.containsKey(n.asText())) {
+                        problems.add("lesson " + lesson + " references unknown skill " + n.asText());
+                    }
+                });
+            }
+            if (l.has("prerequisites")) {
+                l.get("prerequisites").forEach(n -> {
+                    if (!lessonIds.contains(n.asText())) {
+                        problems.add("lesson " + lesson + " needs unknown lesson " + n.asText());
+                    }
+                });
+            }
+            if (l.has("words")) {
+                JsonNode source = l.has("wordsFrom") ? skillNodes.get(l.get("wordsFrom").asText()) : null;
+                if (source == null || !source.has("decodableWords")) {
+                    problems.add("lesson " + lesson + " lists words but no wordsFrom skill with decodable words");
+                } else {
+                    Set<String> allowed = new HashSet<>();
+                    source.get("decodableWords").forEach(n -> allowed.add(n.asText()));
+                    l.get("words").forEach(n -> {
+                        if (!allowed.contains(n.asText())) {
+                            problems.add("lesson " + lesson + " word '" + n.asText() + "' is not decodable with "
+                                    + l.get("wordsFrom").asText());
+                        }
+                    });
+                }
+            }
+        }
+        JsonNode intervals = map.path("adaptation").path("reviewIntervalDays");
+        if (!intervals.isArray() || intervals.isEmpty()) {
+            problems.add("reviewIntervalDays is empty");
+        }
+        return problems;
     }
 
     public JsonNode map() {

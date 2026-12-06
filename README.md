@@ -2,7 +2,7 @@
 
 A structured English literacy app for children aged about 3-9, starting with South African English. Audio-first, short sessions, positive feedback, no advertising and no open chat.
 
-Status: the child app prototype (Milestone 1), the curriculum and backend (Milestone 2) and the connected Flutter app with a parent dashboard (Milestone 3) are built. Milestone 4 added password reset and connected the web app to the backend. Milestone 5 added email confirmation, several children per account, a data download, and encrypted local storage. Milestone 6 added the first six letter lessons (a s t p i n) in both apps, Milestone 7 the first reading (blending) lessons, and Milestone 8 spelling, the letter pop game and recorded-voice support. See [docs/MILESTONE-1.md](docs/MILESTONE-1.md), [docs/MILESTONE-2.md](docs/MILESTONE-2.md), [docs/MILESTONE-3.md](docs/MILESTONE-3.md) and [docs/MILESTONE-4.md](docs/MILESTONE-4.md) [docs/MILESTONE-5.md](docs/MILESTONE-5.md) [docs/MILESTONE-6.md](docs/MILESTONE-6.md) [docs/MILESTONE-7.md](docs/MILESTONE-7.md) and [docs/MILESTONE-8.md](docs/MILESTONE-8.md) for scope, decisions, assumptions and risks.
+Status: the child app prototype (Milestone 1), the curriculum and backend (Milestone 2) and the connected Flutter app with a parent dashboard (Milestone 3) are built. Milestone 4 added password reset and connected the web app to the backend. Milestone 5 added email confirmation, several children per account, a data download, and encrypted local storage. Milestone 6 added the first six letter lessons (a s t p i n) in both apps, Milestone 7 the first reading (blending) lessons, Milestone 8 spelling, the letter pop game and recorded-voice support, and Milestone 9 letter set 2 (m d g o c k), a content check at backend startup and automated tests. See [docs/MILESTONE-1.md](docs/MILESTONE-1.md), [docs/MILESTONE-2.md](docs/MILESTONE-2.md), [docs/MILESTONE-3.md](docs/MILESTONE-3.md) and [docs/MILESTONE-4.md](docs/MILESTONE-4.md) [docs/MILESTONE-5.md](docs/MILESTONE-5.md) [docs/MILESTONE-6.md](docs/MILESTONE-6.md) [docs/MILESTONE-7.md](docs/MILESTONE-7.md) [docs/MILESTONE-8.md](docs/MILESTONE-8.md) and [docs/MILESTONE-9.md](docs/MILESTONE-9.md) for scope, decisions, assumptions and risks.
 
 ## Repository layout
 
@@ -33,6 +33,18 @@ cd web && npm install && npm run dev        # http://localhost:5173
 export PATH="$HOME/development/flutter/bin:$PATH"
 cd flutter_app && flutter pub get && flutter run
 ```
+
+## Tests
+
+```bash
+mvn test                              # backend (curriculum check, scoring)
+(cd web && npm test)                  # web app, including the parity snapshot
+(cd flutter_app && flutter test)      # Flutter app, including the same snapshot
+(cd web && npm run parity:update)     # after the same change in BOTH apps: rewrite both snapshots
+(cd web && npm run audio:script)      # after changing spoken lines: rewrite docs/audio/
+```
+
+The two apps share a committed snapshot of all lesson content and rules (`lesson-content.json`, one copy in each repository). Each app's tests fail if its content differs from it. See [docs/MILESTONE-9.md](docs/MILESTONE-9.md).
 
 ## Backend configuration
 For local development, put your passwords in `config/application-dev.yml` (ignored by git, not packaged) and run with the `dev` profile. No environment variables are needed then. See [config/README.md](config/README.md). In other environments, use the variables below.

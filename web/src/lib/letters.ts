@@ -78,7 +78,30 @@ export const LETTER_LESSONS: LetterLesson[] = [
   lesson('N', 'nnn', ['nose', '👃'], [['fish', '🐟'], ['hat', '🎩']],
     [['N', ['N', 'O', 'S']], ['n', ['a', 'n', 's']], ['N', ['T', 'P', 'N']]],
     ['O', 'o', 'S', 's', 'P', 'a', 'T']),
+  // Letter set 2
+  lesson('M', 'mmm', ['moon', '🌙'], [['sun', '☀️'], ['pig', '🐷']],
+    [['M', ['M', 'S', 'O']], ['m', ['s', 'm', 'o']], ['M', ['T', 'P', 'M']]],
+    ['O', 'o', 'S', 's', 'T', 'a', 'P']),
+  lesson('D', 'd', ['dog', '🐶'], [['cat', '🐱'], ['sun', '☀️']],
+    [['D', ['D', 'O', 'S']], ['d', ['a', 'd', 's']], ['D', ['T', 'P', 'D']]],
+    ['O', 'o', 'S', 's', 'T', 'a', 'M']),
+  lesson('G', 'g', ['goat', '🐐'], [['fish', '🐟'], ['moon', '🌙']],
+    [['G', ['G', 'T', 'M']], ['g', ['a', 'g', 's']], ['G', ['P', 'S', 'G']]],
+    ['O', 'o', 'S', 's', 'T', 'a', 'M']),
+  lesson('O', 'o', ['octopus', '🐙'], [['cat', '🐱'], ['sun', '☀️']],
+    [['O', ['O', 'S', 'T']], ['o', ['a', 'o', 's']], ['O', ['M', 'P', 'O']]],
+    ['S', 's', 'T', 't', 'M', 'a', 'P']),
+  lesson('C', 'k', ['cat', '🐱'], [['dog', '🐶'], ['sun', '☀️']],
+    [['C', ['C', 'T', 'M']], ['c', ['t', 'c', 'm']], ['C', ['P', 'S', 'C']]],
+    ['T', 't', 'S', 's', 'M', 'a', 'P']),
+  lesson('K', 'k', ['kite', '🪁'], [['fish', '🐟'], ['moon', '🌙']],
+    [['K', ['K', 'T', 'M']], ['k', ['a', 'k', 's']], ['K', ['P', 'S', 'K']]],
+    ['T', 't', 'S', 's', 'M', 'a', 'P']),
 ];
+
+/** Letter set 1 (a s t p i n) and set 2 (m d g o c k), for the teaching order in lib/lessons. */
+export const LETTER_SET_1 = LETTER_LESSONS.slice(0, 6);
+export const LETTER_SET_2 = LETTER_LESSONS.slice(6);
 
 /** Skill ids for a letter, matching the backend curriculum. */
 export const skillsOf = (l: LetterLesson) => ({

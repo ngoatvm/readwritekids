@@ -16,6 +16,7 @@ Estimated reading time: 2 to 3 hours.
 |---|---|---|
 | Skill map: 153 skills in 8 stages, with prerequisites, ages, decodable word lists, tricky words | [SKILL_MAP.md](SKILL_MAP.md) | Generated from `src/main/resources/curriculum/skill-map-v1.json`. Easier to read than the JSON. |
 | Lesson template (10 parts) and adaptation rules | `SKILL_MAP.md`, sections "Lesson template" and "Adaptation rules" | Rules are the same on the server and in both apps. |
+| Letter set 2 (m d g o c k) and its reading and spelling lessons | `SKILL_MAP.md` "Lessons: letter set 2" | Same steps as set 1. |
 | The spelling lesson and the letter pop game | `SKILL_MAP.md` "Lessons: first spelling and the letter pop game" | Spell by choosing letters; review game. |
 | The two reading lessons (blending) | `SKILL_MAP.md` "Lessons: first reading" | Model, blend (pictures), find the word. |
 | The six built lessons, letters a s t p i n | `SKILL_MAP.md` "Lessons: letter set 1", and the spoken and written prompts in the next section of this pack | Each has seven steps: welcome, meet, hear, identify, trace, word, play. |
@@ -62,6 +63,16 @@ Estimated reading time: 2 to 3 hours.
 | F3 | Is spelling right after reading three-sound words, or should it run alongside reading? | Journey | |
 | F4 | The pop game reviews at most three letters, chosen by review schedule. Is three right, and should it also include sounds (hear a sound, pop the letter)? | Play tile | |
 
+### G. Letter set 2 (m d g o c k)
+
+| # | Question | Where it matters | Decision |
+|---|---|---|---|
+| G1 | Set 2 comes after the first reading and spelling lessons, not straight after set 1. Is that the right order? | Journey | |
+| G2 | Are the example pictures clear: moon 🌙, dog 🐶, goat 🐐, octopus 🐙, cat 🐱, kite 🪁? The kite picture may not show on older phones, and some children may say "sheep" for the goat. | Word step | |
+| G3 | o is taught as /ɒ/ (as in octopus, dog). Is that the right vowel for South African English, and is octopus a good example? | `letter-o` | |
+| G4 | c and k make the same sound. Should the app say anything about which one to use when spelling (for example "c" before a, o, u), or leave it for later? | `letter-c`, `letter-k`, `write-cvc-2` | |
+| G5 | Are the reading words right: blend dog, cat, cap, pig; find mop, kid, got, dim? "Dim" and "kit" may be unfamiliar to young children. | `read-cvc-2` | |
+
 ### C. Handwriting
 
 | # | Question | Where it matters | Decision |
@@ -102,7 +113,7 @@ Each Word step shows three pictures (see the lesson table in `SKILL_MAP.md`). Pl
 - **insect 🐛** for /ɪ/: children may call the picture a caterpillar or a worm.
 - **nose 👃** for /n/: the vowel after n is long, which may make the first sound harder to hear.
 
-**Text-to-speech for single sounds is poor.** Until recorded audio exists, the app speaks "sss" for s, "nnn" for n, and the plain letter for t, p and i, which most voices say as the letter name ("tee", "pee", "eye"). The recorded voice is needed before children use these lessons.
+**Text-to-speech for single sounds is poor.** Until recorded audio exists, the app speaks "sss" for s, "nnn" for n, and the plain letter for t, p and i, which most voices say as the letter name ("tee", "pee", "eye"). Set 2 has the same problem: "mmm" for m, "k" for c, and the plain letter for d, g, o and k. The recorded voice is needed before children use these lessons.
 
 ### Labels for grown-ups
 

@@ -1,4 +1,4 @@
-import { LETTER_LESSONS, skillsOf, type LetterLesson } from './letters';
+import { LETTER_LESSONS, LETTER_SET_1, LETTER_SET_2, skillsOf, type LetterLesson } from './letters';
 import { READING_LESSONS, type ReadingLesson } from './reading';
 import { WRITING_LESSONS, type WritingLesson } from './writing';
 
@@ -11,7 +11,18 @@ import { WRITING_LESSONS, type WritingLesson } from './writing';
  */
 export type Lesson = LetterLesson | ReadingLesson | WritingLesson;
 
-export const ALL_LESSONS: Lesson[] = [...LETTER_LESSONS, ...READING_LESSONS, ...WRITING_LESSONS];
+const byId = <T extends { id: string }>(list: T[], id: string) => list.find((l) => l.id === id)!;
+
+/** Teaching order: set 1 letters, first reading and spelling, then set 2 letters and its words. */
+export const ALL_LESSONS: Lesson[] = [
+  ...LETTER_SET_1,
+  byId(READING_LESSONS, 'read-vc'),
+  byId(READING_LESSONS, 'read-cvc-1'),
+  byId(WRITING_LESSONS, 'write-cvc-1'),
+  ...LETTER_SET_2,
+  byId(READING_LESSONS, 'read-cvc-2'),
+  byId(WRITING_LESSONS, 'write-cvc-2'),
+];
 
 export const lessonById = (id: string | undefined): Lesson | undefined => ALL_LESSONS.find((l) => l.id === id);
 

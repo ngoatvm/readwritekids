@@ -470,6 +470,7 @@
       "prerequisites": [
         "letter-n"
       ],
+      "wordsFrom": "bd-blend-vc",
       "words": [
         "at",
         "in",
@@ -508,6 +509,7 @@
       "prerequisites": [
         "read-vc"
       ],
+      "wordsFrom": "bd-blend-cvc-1",
       "words": [
         "sat",
         "pin",
@@ -557,12 +559,442 @@
       "prerequisites": [
         "read-cvc-1"
       ],
+      "wordsFrom": "bd-blend-cvc-1",
       "words": [
         "sat",
         "pin",
         "tap",
         "pan",
         "sit"
+      ],
+      "steps": [
+        {
+          "id": "welcome",
+          "evidenceSkills": []
+        },
+        {
+          "id": "model",
+          "evidenceSkills": []
+        },
+        {
+          "id": "spell",
+          "evidenceSkills": [
+            "sp-segment-cvc"
+          ]
+        }
+      ],
+      "completionCriteria": {
+        "minAccuracy": 0.8,
+        "maxHints": 2,
+        "note": "Per skill, in one session. Listening-only steps give no evidence."
+      }
+    },
+    {
+      "id": "letter-m",
+      "title": "Letter Mm",
+      "status": "prototype",
+      "objective": "Recognises capital M and small m, knows the letter makes the sound /m/ (as in moon), and forms both letters.",
+      "prerequisites": [
+        "write-cvc-1"
+      ],
+      "exampleWord": {
+        "word": "moon",
+        "initialSound": "/m/"
+      },
+      "steps": [
+        {
+          "id": "welcome",
+          "evidenceSkills": []
+        },
+        {
+          "id": "meet",
+          "evidenceSkills": []
+        },
+        {
+          "id": "hear",
+          "evidenceSkills": []
+        },
+        {
+          "id": "identify",
+          "evidenceSkills": [
+            "letter-recognition-M"
+          ]
+        },
+        {
+          "id": "trace",
+          "evidenceSkills": [
+            "letter-formation-M"
+          ]
+        },
+        {
+          "id": "word",
+          "evidenceSkills": [
+            "letter-sound-m"
+          ]
+        },
+        {
+          "id": "play",
+          "evidenceSkills": [
+            "letter-recognition-M"
+          ]
+        }
+      ],
+      "completionCriteria": {
+        "minAccuracy": 0.8,
+        "maxHints": 2,
+        "note": "Per skill, in one session. Listening-only steps give no evidence."
+      }
+    },
+    {
+      "id": "letter-d",
+      "title": "Letter Dd",
+      "status": "prototype",
+      "objective": "Recognises capital D and small d, knows the letter makes the sound /d/ (as in dog), and forms both letters.",
+      "prerequisites": [
+        "letter-m"
+      ],
+      "exampleWord": {
+        "word": "dog",
+        "initialSound": "/d/"
+      },
+      "steps": [
+        {
+          "id": "welcome",
+          "evidenceSkills": []
+        },
+        {
+          "id": "meet",
+          "evidenceSkills": []
+        },
+        {
+          "id": "hear",
+          "evidenceSkills": []
+        },
+        {
+          "id": "identify",
+          "evidenceSkills": [
+            "letter-recognition-D"
+          ]
+        },
+        {
+          "id": "trace",
+          "evidenceSkills": [
+            "letter-formation-D"
+          ]
+        },
+        {
+          "id": "word",
+          "evidenceSkills": [
+            "letter-sound-d"
+          ]
+        },
+        {
+          "id": "play",
+          "evidenceSkills": [
+            "letter-recognition-D"
+          ]
+        }
+      ],
+      "completionCriteria": {
+        "minAccuracy": 0.8,
+        "maxHints": 2,
+        "note": "Per skill, in one session. Listening-only steps give no evidence."
+      }
+    },
+    {
+      "id": "letter-g",
+      "title": "Letter Gg",
+      "status": "prototype",
+      "objective": "Recognises capital G and small g, knows the letter makes the sound /g/ (as in goat), and forms both letters.",
+      "prerequisites": [
+        "letter-d"
+      ],
+      "exampleWord": {
+        "word": "goat",
+        "initialSound": "/g/"
+      },
+      "steps": [
+        {
+          "id": "welcome",
+          "evidenceSkills": []
+        },
+        {
+          "id": "meet",
+          "evidenceSkills": []
+        },
+        {
+          "id": "hear",
+          "evidenceSkills": []
+        },
+        {
+          "id": "identify",
+          "evidenceSkills": [
+            "letter-recognition-G"
+          ]
+        },
+        {
+          "id": "trace",
+          "evidenceSkills": [
+            "letter-formation-G"
+          ]
+        },
+        {
+          "id": "word",
+          "evidenceSkills": [
+            "letter-sound-g"
+          ]
+        },
+        {
+          "id": "play",
+          "evidenceSkills": [
+            "letter-recognition-G"
+          ]
+        }
+      ],
+      "completionCriteria": {
+        "minAccuracy": 0.8,
+        "maxHints": 2,
+        "note": "Per skill, in one session. Listening-only steps give no evidence."
+      }
+    },
+    {
+      "id": "letter-o",
+      "title": "Letter Oo",
+      "status": "prototype",
+      "objective": "Recognises capital O and small o, knows the letter makes the sound /ɒ/ (as in octopus), and forms both letters.",
+      "prerequisites": [
+        "letter-g"
+      ],
+      "exampleWord": {
+        "word": "octopus",
+        "initialSound": "/ɒ/"
+      },
+      "steps": [
+        {
+          "id": "welcome",
+          "evidenceSkills": []
+        },
+        {
+          "id": "meet",
+          "evidenceSkills": []
+        },
+        {
+          "id": "hear",
+          "evidenceSkills": []
+        },
+        {
+          "id": "identify",
+          "evidenceSkills": [
+            "letter-recognition-O"
+          ]
+        },
+        {
+          "id": "trace",
+          "evidenceSkills": [
+            "letter-formation-O"
+          ]
+        },
+        {
+          "id": "word",
+          "evidenceSkills": [
+            "letter-sound-o"
+          ]
+        },
+        {
+          "id": "play",
+          "evidenceSkills": [
+            "letter-recognition-O"
+          ]
+        }
+      ],
+      "completionCriteria": {
+        "minAccuracy": 0.8,
+        "maxHints": 2,
+        "note": "Per skill, in one session. Listening-only steps give no evidence."
+      }
+    },
+    {
+      "id": "letter-c",
+      "title": "Letter Cc",
+      "status": "prototype",
+      "objective": "Recognises capital C and small c, knows the letter makes the sound /k/ (as in cat), and forms both letters.",
+      "prerequisites": [
+        "letter-o"
+      ],
+      "exampleWord": {
+        "word": "cat",
+        "initialSound": "/k/"
+      },
+      "steps": [
+        {
+          "id": "welcome",
+          "evidenceSkills": []
+        },
+        {
+          "id": "meet",
+          "evidenceSkills": []
+        },
+        {
+          "id": "hear",
+          "evidenceSkills": []
+        },
+        {
+          "id": "identify",
+          "evidenceSkills": [
+            "letter-recognition-C"
+          ]
+        },
+        {
+          "id": "trace",
+          "evidenceSkills": [
+            "letter-formation-C"
+          ]
+        },
+        {
+          "id": "word",
+          "evidenceSkills": [
+            "letter-sound-c"
+          ]
+        },
+        {
+          "id": "play",
+          "evidenceSkills": [
+            "letter-recognition-C"
+          ]
+        }
+      ],
+      "completionCriteria": {
+        "minAccuracy": 0.8,
+        "maxHints": 2,
+        "note": "Per skill, in one session. Listening-only steps give no evidence."
+      }
+    },
+    {
+      "id": "letter-k",
+      "title": "Letter Kk",
+      "status": "prototype",
+      "objective": "Recognises capital K and small k, knows the letter makes the sound /k/ (as in kite), and forms both letters.",
+      "prerequisites": [
+        "letter-c"
+      ],
+      "exampleWord": {
+        "word": "kite",
+        "initialSound": "/k/"
+      },
+      "steps": [
+        {
+          "id": "welcome",
+          "evidenceSkills": []
+        },
+        {
+          "id": "meet",
+          "evidenceSkills": []
+        },
+        {
+          "id": "hear",
+          "evidenceSkills": []
+        },
+        {
+          "id": "identify",
+          "evidenceSkills": [
+            "letter-recognition-K"
+          ]
+        },
+        {
+          "id": "trace",
+          "evidenceSkills": [
+            "letter-formation-K"
+          ]
+        },
+        {
+          "id": "word",
+          "evidenceSkills": [
+            "letter-sound-k"
+          ]
+        },
+        {
+          "id": "play",
+          "evidenceSkills": [
+            "letter-recognition-K"
+          ]
+        }
+      ],
+      "completionCriteria": {
+        "minAccuracy": 0.8,
+        "maxHints": 2,
+        "note": "Per skill, in one session. Listening-only steps give no evidence."
+      }
+    },
+    {
+      "id": "read-cvc-2",
+      "title": "Reading: more three-sound words",
+      "status": "prototype",
+      "objective": "Blends three sounds to read words such as dog, cat and map, using letter sets 1 and 2.",
+      "prerequisites": [
+        "letter-k"
+      ],
+      "wordsFrom": "bd-blend-cvc-2",
+      "words": [
+        "mat",
+        "dog",
+        "cat",
+        "cap",
+        "pig",
+        "mop",
+        "map",
+        "top",
+        "kid",
+        "kit",
+        "did",
+        "got",
+        "pot",
+        "not",
+        "dim",
+        "dig"
+      ],
+      "steps": [
+        {
+          "id": "welcome",
+          "evidenceSkills": []
+        },
+        {
+          "id": "model",
+          "evidenceSkills": []
+        },
+        {
+          "id": "blend",
+          "evidenceSkills": [
+            "bd-blend-cvc-2"
+          ]
+        },
+        {
+          "id": "find",
+          "evidenceSkills": [
+            "bd-blend-cvc-2"
+          ]
+        }
+      ],
+      "completionCriteria": {
+        "minAccuracy": 0.8,
+        "maxHints": 2,
+        "note": "Per skill, in one session. Listening-only steps give no evidence."
+      }
+    },
+    {
+      "id": "write-cvc-2",
+      "title": "Spelling: more three-sound words",
+      "status": "prototype",
+      "objective": "Hears a three-sound word, says its sounds, and picks a letter for each sound, using letter sets 1 and 2.",
+      "prerequisites": [
+        "read-cvc-2"
+      ],
+      "wordsFrom": "bd-blend-cvc-2",
+      "words": [
+        "mat",
+        "dog",
+        "cat",
+        "map",
+        "kid"
       ],
       "steps": [
         {
@@ -634,6 +1066,42 @@
           "id": "pop-n",
           "evidenceSkills": [
             "letter-recognition-N"
+          ]
+        },
+        {
+          "id": "pop-m",
+          "evidenceSkills": [
+            "letter-recognition-M"
+          ]
+        },
+        {
+          "id": "pop-d",
+          "evidenceSkills": [
+            "letter-recognition-D"
+          ]
+        },
+        {
+          "id": "pop-g",
+          "evidenceSkills": [
+            "letter-recognition-G"
+          ]
+        },
+        {
+          "id": "pop-o",
+          "evidenceSkills": [
+            "letter-recognition-O"
+          ]
+        },
+        {
+          "id": "pop-c",
+          "evidenceSkills": [
+            "letter-recognition-C"
+          ]
+        },
+        {
+          "id": "pop-k",
+          "evidenceSkills": [
+            "letter-recognition-K"
           ]
         }
       ],
@@ -1096,7 +1564,7 @@
         "letter-recognition-N"
       ],
       "ageBand": "5-6",
-      "status": "planned",
+      "status": "prototype",
       "set": 2,
       "grapheme": "m"
     },
@@ -1111,7 +1579,7 @@
         "letter-sound-n"
       ],
       "ageBand": "5-6",
-      "status": "planned",
+      "status": "prototype",
       "set": 2,
       "grapheme": "m",
       "phoneme": "/m/"
@@ -1127,7 +1595,7 @@
         "hw-pencil-grip"
       ],
       "ageBand": "5-6",
-      "status": "planned",
+      "status": "prototype",
       "set": 2,
       "grapheme": "m"
     },
@@ -1141,7 +1609,7 @@
         "letter-recognition-M"
       ],
       "ageBand": "5-6",
-      "status": "planned",
+      "status": "prototype",
       "set": 2,
       "grapheme": "d"
     },
@@ -1156,7 +1624,7 @@
         "letter-sound-m"
       ],
       "ageBand": "5-6",
-      "status": "planned",
+      "status": "prototype",
       "set": 2,
       "grapheme": "d",
       "phoneme": "/d/"
@@ -1172,7 +1640,7 @@
         "hw-pencil-grip"
       ],
       "ageBand": "5-6",
-      "status": "planned",
+      "status": "prototype",
       "set": 2,
       "grapheme": "d"
     },
@@ -1186,7 +1654,7 @@
         "letter-recognition-D"
       ],
       "ageBand": "5-6",
-      "status": "planned",
+      "status": "prototype",
       "set": 2,
       "grapheme": "g"
     },
@@ -1201,7 +1669,7 @@
         "letter-sound-d"
       ],
       "ageBand": "5-6",
-      "status": "planned",
+      "status": "prototype",
       "set": 2,
       "grapheme": "g",
       "phoneme": "/g/"
@@ -1217,7 +1685,7 @@
         "hw-pencil-grip"
       ],
       "ageBand": "5-6",
-      "status": "planned",
+      "status": "prototype",
       "set": 2,
       "grapheme": "g"
     },
@@ -1231,7 +1699,7 @@
         "letter-recognition-G"
       ],
       "ageBand": "5-6",
-      "status": "planned",
+      "status": "prototype",
       "set": 2,
       "grapheme": "o"
     },
@@ -1246,7 +1714,7 @@
         "letter-sound-g"
       ],
       "ageBand": "5-6",
-      "status": "planned",
+      "status": "prototype",
       "set": 2,
       "grapheme": "o",
       "phoneme": "/ɒ/"
@@ -1262,7 +1730,7 @@
         "hw-pencil-grip"
       ],
       "ageBand": "5-6",
-      "status": "planned",
+      "status": "prototype",
       "set": 2,
       "grapheme": "o"
     },
@@ -1276,7 +1744,7 @@
         "letter-recognition-O"
       ],
       "ageBand": "5-6",
-      "status": "planned",
+      "status": "prototype",
       "set": 2,
       "grapheme": "c"
     },
@@ -1291,7 +1759,7 @@
         "letter-sound-o"
       ],
       "ageBand": "5-6",
-      "status": "planned",
+      "status": "prototype",
       "set": 2,
       "grapheme": "c",
       "phoneme": "/k/"
@@ -1307,7 +1775,7 @@
         "hw-pencil-grip"
       ],
       "ageBand": "5-6",
-      "status": "planned",
+      "status": "prototype",
       "set": 2,
       "grapheme": "c"
     },
@@ -1321,7 +1789,7 @@
         "letter-recognition-C"
       ],
       "ageBand": "5-6",
-      "status": "planned",
+      "status": "prototype",
       "set": 2,
       "grapheme": "k"
     },
@@ -1336,7 +1804,7 @@
         "letter-sound-c"
       ],
       "ageBand": "5-6",
-      "status": "planned",
+      "status": "prototype",
       "set": 2,
       "grapheme": "k",
       "phoneme": "/k/"
@@ -1352,7 +1820,7 @@
         "hw-pencil-grip"
       ],
       "ageBand": "5-6",
-      "status": "planned",
+      "status": "prototype",
       "set": 2,
       "grapheme": "k"
     },
@@ -2035,7 +2503,7 @@
         "letter-sound-k"
       ],
       "ageBand": "5-6",
-      "status": "planned",
+      "status": "prototype",
       "decodableWords": [
         "mat",
         "map",

@@ -9,7 +9,9 @@
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
     "test": "vitest --run --passWithNoTests",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "parity:update": "vite-node ../scripts/parity/update_snapshot.ts",
+    "audio:script": "vite-node ../scripts/audio/export_script.ts"
   },
   "dependencies": {
     "@fontsource/andika": "^5.0.0",
