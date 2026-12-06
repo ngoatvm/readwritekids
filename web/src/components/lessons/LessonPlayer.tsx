@@ -1,9 +1,15 @@
-import React, { useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { Button } from '../common/Button';
 import { ConfirmDialog } from '../common/ConfirmDialog';
 import { PromptBubble } from '../common/PromptBubble';
 import { lessonOutcome } from '../../lib/adaptive';
-import { CUES, LETTER_A, WELL_DONE_NEXT } from '../../lib/letterAContent';
+import type { Lesson } from '../../lib/lessons';
+import { lessonCues, wellDoneText } from '../../lib/letters';
+import { readingCues, readingWellDone } from '../../lib/reading';
+import { BlendStep } from './reading/BlendStep';
+import { FindStep } from './reading/FindStep';
+import { ModelStep } from './reading/ModelStep';
+import { ReadingWelcomeStep } from './reading/ReadingWelcomeStep';
 import type { LessonAttempt, StepResult } from '../../types';
 import { HearStep } from './HearStep';
 import { IdentifyStep } from './IdentifyStep';
@@ -15,7 +21,7 @@ import { WelcomeStep } from './WelcomeStep';
 import { WordStep } from './WordStep';
 import type { StepOutput } from './types';
 
-const STEPS = [
+const LETTER_STEPS = [
   { id: 'welcome', C: WelcomeStep },
   { id: 'meet', C: MeetStep },
   { id: 'hear', C: HearStep },
@@ -25,20 +31,48 @@ const STEPS = [
   { id: 'play', C: PlayStep },
 ] as const;
 
+const READING_STEPS = { welcome: ReadingWelcomeStep, model: ModelStep, blend: BlendStep, find: FindStep } as const;
+
+interface PlayerStep {
+  id: string;
+  render: (onDone: (r: StepOutput) => void) => React.ReactNode;
+}
+
+/** The steps of a lesson, with their content bound in. */
+function stepsFor(lesson: Lesson): { steps: PlayerStep[]; celebrate: ReturnType<typeof readingCues>['celebrate'] } {
+  if (lesson.kind === 'letter') {
+    const cues = lessonCues(lesson);
+    return {
+      steps: LETTER_STEPS.map(({ id, C }) => ({ id, render: (d) => <C lesson={lesson} cues={cues} onDone={d} /> })),
+      celebrate: cues.celebrate,
+    };
+  }
+  const cues = readingCues();
+  return {
+    steps: lesson.steps.map((id) => {
+      const C = READING_STEPS[id as keyof typeof READING_STEPS];
+      return { id, render: (d) => <C lesson={lesson} cues={cues} onDone={d} /> };
+    }),
+    celebrate: cues.celebrate,
+  };
+}
+
 interface LessonPlayerProps {
+  lesson: Lesson;
   childId: string;
   onExit: () => void;
   onFinish: (attempt: LessonAttempt) => void;
 }
 
-/** Runs the Letter A steps in order, then offers to save the result. */
-export const LessonPlayer: React.FC<LessonPlayerProps> = ({ childId, onExit, onFinish }) => {
+/** Runs a lesson's steps in order, then offers to save the result. */
+export const LessonPlayer: React.FC<LessonPlayerProps> = ({ lesson, childId, onExit, onFinish }) => {
+  const { steps: STEPS, celebrate } = useMemo(() => stepsFor(lesson), [lesson]);
   const [idx, setIdx] = useState(0);
   const [results, setResults] = useState<StepResult[]>([]);
   const [confirmExit, setConfirmExit] = useState(false);
   const startedAt = useRef(new Date().toISOString());
   const finished = idx >= STEPS.length;
-  const outcome = lessonOutcome(results);
+  const outcome = lessonOutcome(lesson.id, results);
 
   const complete = (r: StepOutput) => {
     setResults((prev) => [...prev, { stepId: STEPS[idx].id, ...r }]);
@@ -48,7 +82,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({ childId, onExit, onF
   const save = () =>
     onFinish({
       id: crypto.randomUUID(),
-      lessonId: LETTER_A.id,
+      lessonId: lesson.id,
       childId,
       startedAt: startedAt.current,
       finishedAt: new Date().toISOString(),
@@ -83,17 +117,17 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({ childId, onExit, onF
 
       {!finished &&
         (() => {
-          const { C, id } = STEPS[idx];
-          return <C key={id} onDone={complete} />;
+          const { id, render } = STEPS[idx];
+          return <React.Fragment key={id}>{render(complete)}</React.Fragment>;
         })()}
 
       {finished && (
         <StepFrame>
-          <PromptBubble cue={CUES.celebrate} />
+          <PromptBubble cue={celebrate} />
           <div className="animate-pop text-6xl motion-reduce:animate-none" role="img" aria-label="Three stars for finishing the lesson">
             ⭐⭐⭐
           </div>
-          <p className="text-xl">{WELL_DONE_NEXT[outcome]}</p>
+          <p className="text-xl">{lesson.kind === 'letter' ? wellDoneText(lesson, outcome) : readingWellDone(outcome)}</p>
           <Button size="lg" onClick={save}>
             Save and go home
           </Button>

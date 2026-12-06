@@ -1,3 +1,4 @@
+import { READING_LESSONS } from './reading';
 import type { Outcome, SkillLevel } from '../types';
 
 export interface DashboardSkill {
@@ -28,7 +29,11 @@ export const goingWell = (d: DashboardData) =>
 export const needsPractice = (d: DashboardData) => d.skills.filter((s) => s.level === 'developing');
 export const dueForReview = (d: DashboardData) => d.skills.filter((s) => s.reviewDue);
 
-export const lessonName = (id: string) => (id.startsWith('letter-') ? `Letter ${id.slice(7).toUpperCase()}` : id);
+export const lessonName = (id: string) => {
+  if (id.startsWith('letter-')) return `Letter ${id.slice(7).toUpperCase()}`;
+  const reading = READING_LESSONS.find((l) => l.id === id);
+  return reading ? reading.name.charAt(0).toUpperCase() + reading.name.slice(1) : id;
+};
 
 /** Readable title for a skill id when the server's title is not available (offline). */
 export function localSkillTitle(id: string): string {
@@ -38,6 +43,8 @@ export function localSkillTitle(id: string): string {
     if (what === 'sound') return `Say the sound for ${letter.toLowerCase()}`;
     if (what === 'formation') return `Write ${letter.toUpperCase()} and ${letter.toLowerCase()}`;
   }
+  if (id === 'bd-blend-vc') return 'Blend two-sound words';
+  if (id === 'bd-blend-cvc-1') return 'Blend three-sound words (set 1)';
   return id.replace(/-/g, ' ');
 }
 
@@ -45,6 +52,7 @@ export function localSkillStrand(id: string): string {
   if (id.startsWith('letter-recognition')) return 'alphabet-knowledge';
   if (id.startsWith('letter-sound')) return 'letter-sounds';
   if (id.startsWith('letter-formation')) return 'handwriting';
+  if (id.startsWith('bd-')) return 'blending-decoding';
   return 'unknown';
 }
 

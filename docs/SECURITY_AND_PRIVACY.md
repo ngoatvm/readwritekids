@@ -40,6 +40,7 @@ Logs may contain caregiver ids and counts. They never contain emails, passwords,
 ## Password reset
 - `POST /api/auth/forgot-password` always answers 200, so it cannot be used to find out which emails have accounts. It sends at most one email per account every 2 minutes and is rate limited.
 - The emailed link holds a random token. Only its SHA-256 hash is stored. A token works once, expires after `RESET_TOKEN_MINUTES` (default 60) and is replaced when a newer link is requested.
+- Emails are branded HTML (`util/EmailTemplate`, modelled on ServiceMarket's) with a plain-text version in the same message. Every value placed in the HTML is escaped.
 - Resetting clears any login lockout and revokes every refresh token, so all devices must sign in again.
 - Email is sent over SMTP with STARTTLS and normal certificate checks (`MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM`, the same names as ServiceMarket). Set `MAIL_TRUST_HOST` only if the mail server's certificate does not match its name. Amazon SES SMTP works. Links point to `APP_WEB_BASE_URL/reset-password?token=`. Without SMTP settings the link is logged in dev and test only, never in production.
 

@@ -1,14 +1,13 @@
 import React from 'react';
 import { Button } from '../common/Button';
 import { PromptBubble } from '../common/PromptBubble';
-import { CUES } from '../../lib/letterAContent';
 import { StepFrame } from './StepFrame';
 import { NO_EVIDENCE, type StepProps } from './types';
 
 /** Step 1: welcome and introduction. */
-export const WelcomeStep: React.FC<StepProps> = ({ onDone }) => (
+export const WelcomeStep: React.FC<StepProps> = ({ cues, onDone }) => (
   <StepFrame>
-    <PromptBubble cue={CUES.welcome} />
+    <PromptBubble cue={cues.welcome} />
     <div className="text-8xl" aria-hidden="true">
       🦉
     </div>

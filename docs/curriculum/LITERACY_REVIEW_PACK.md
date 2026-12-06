@@ -16,7 +16,8 @@ Estimated reading time: 2 to 3 hours.
 |---|---|---|
 | Skill map: 153 skills in 8 stages, with prerequisites, ages, decodable word lists, tricky words | [SKILL_MAP.md](SKILL_MAP.md) | Generated from `src/main/resources/curriculum/skill-map-v1.json`. Easier to read than the JSON. |
 | Lesson template (10 parts) and adaptation rules | `SKILL_MAP.md`, sections "Lesson template" and "Adaptation rules" | Rules are the same on the server and in both apps. |
-| The one built lesson, Letter Aa | `SKILL_MAP.md` "Lesson: Letter Aa", and the spoken and written prompts in the next section of this pack | Seven steps: welcome, meet, hear, identify, trace, word, play. |
+| The two reading lessons (blending) | `SKILL_MAP.md` "Lessons: first reading" | Model, blend (pictures), find the word. |
+| The six built lessons, letters a s t p i n | `SKILL_MAP.md` "Lessons: letter set 1", and the spoken and written prompts in the next section of this pack | Each has seven steps: welcome, meet, hear, identify, trace, word, play. |
 | Wording shown to grown-ups | Next sections of this pack | Dashboard labels, recommendations, home tips. |
 
 ## Decisions needed
@@ -29,7 +30,8 @@ Estimated reading time: 2 to 3 hours.
 | A2 | Should letter names or letter sounds come first for ages 3 to 4? | Stage 1 and 2 | |
 | A3 | Are the stage and age guides reasonable (Stage 1 for 3 to 5, Stages 2 to 5 for 5 to 6, later stages up to 9)? | All stages | |
 | A4 | Which comprehension and writing skills need splitting or reordering for ages 7 to 9? | Stages 6 to 8 | |
-| A5 | The first lesson is Letter A because it was requested. Should the first lesson be a different letter? | Lesson 1 | |
+| A5 | The first lesson is Letter A because it was requested, followed by s, t, p, i, n. Should the first lesson be a different letter? | Lessons 1 to 6 | |
+| A6 | A letter unlocks after the previous one has been practised once, even if it is not yet secure. The earlier letter comes back for review on its schedule. Is that right, or should a letter be secure first? | Journey | |
 
 ### B. Sounds and word lists
 
@@ -39,6 +41,16 @@ Estimated reading time: 2 to 3 hours.
 | B2 | Are the decodable word lists suitable? Are there words the target group may not know? | `bd-blend-cvc-*` lists | |
 | B3 | Are the tricky-word sets right and in a sensible order? | `tw-set-*` | |
 | B4 | The decodable rule says a word may only use letters taught earlier. Is that the right rule, and are any exceptions needed? | All word lists | |
+
+### E. First reading (blending)
+
+| # | Question | Where it matters | Decision |
+|---|---|---|---|
+| E1 | Reading opens once all six letters have been practised once. Should blending start earlier (for example after a, s, t) or later (only when the letter sounds are secure)? | Journey | |
+| E2 | Is "Find the word" a fair reading task? Ollie says the word and the child picks it from three written words, so a child could match by first letter alone. Should the choices share the first letter, or should the task change? | `read-vc`, `read-cvc-1` find step | |
+| E3 | Are the picture words clear: tap 🚰, pin 📌, pan 🍳, nap 😴? Nap may be read as "sleep". | `read-cvc-1` blend step | |
+| E4 | The model says each sound, then the word ("s - a - t ... sat"). Should sounds be stretched and joined (continuous blending, "sssaaat") rather than separated? | Model step, voice recording brief | |
+| E5 | Is VC (at, in) before CVC the right first step, and are four rounds per step about right for ages 4 to 6? | Both reading lessons | |
 
 ### C. Handwriting
 
@@ -60,7 +72,9 @@ Estimated reading time: 2 to 3 hours.
 
 Please check tone, reading level and accuracy. Children see the first group. Grown-ups see the rest.
 
-### Spoken and written prompts in Letter Aa (shown as captions and read aloud)
+### Spoken and written prompts (shown as captions and read aloud)
+
+All six lessons use the same wording with the letter, sound and example word swapped in. Letter A is shown below. For the others, replace A/a and apple with the letter and word from the lesson table in `SKILL_MAP.md`.
 
 | Step | Text |
 |---|---|
@@ -74,7 +88,11 @@ Please check tone, reading level and accuracy. Children see the first group. Gro
 | Play | Pop every A and a you can find! There is no hurry. / That's a different letter. Keep looking for A or a. / You found them all! |
 | End | You learned the letter A! Well done! |
 
-The three picture choices in the Word step are apple, balloon and sun. Please confirm these are familiar to the target group and that the pictures are unambiguous.
+Each Word step shows three pictures (see the lesson table in `SKILL_MAP.md`). Please confirm they are familiar to the target group and unambiguous. Two need particular attention:
+- **insect 🐛** for /ɪ/: children may call the picture a caterpillar or a worm.
+- **nose 👃** for /n/: the vowel after n is long, which may make the first sound harder to hear.
+
+**Text-to-speech for single sounds is poor.** Until recorded audio exists, the app speaks "sss" for s, "nnn" for n, and the plain letter for t, p and i, which most voices say as the letter name ("tee", "pee", "eye"). The recorded voice is needed before children use these lessons.
 
 ### Labels for grown-ups
 
@@ -83,7 +101,7 @@ The three picture choices in the Word step are apple, balloon and sun. Please co
 | Skill level | New, Practising, Getting there, Strong |
 | Lesson result | Doing well, More practice helps |
 | Dashboard sections | Recommended next, Going well, Needs a little more practice, Try at home, Recent activity |
-| Recommendations | Start Letter A. A short first lesson: meet the letter, hear its sound, and learn to write it. / Practise Letter A again. Time for a quick review so it sticks. / Repeat Letter A with a little help. More practice will help with the skills listed. / Letter A is going well. No practice needed right now. More letters are coming soon. |
+| Recommendations | (shown for whichever letter is next) Start Letter A. A short first lesson: meet the letter, hear its sound, and learn to write it. / Practise Letter A again. Time for a quick review so it sticks. / Repeat Letter A with a little help. More practice will help with the skills listed. / Every letter so far is going well. No practice needed right now. More letters are coming soon. |
 | Home tips | Look for the letter on signs, packaging and books. Point to it and say its name together. / Play "I spy" with the letter's sound. / Write the letter big with a finger in sand, flour or on your child's back. Start at the top. / Read a picture book together for ten minutes and talk about the pictures. |
 
 An earlier product brief used the labels "emerging, developing, demonstrated". The app uses the four above because the server stores `newSkill`, `developing`, `consolidating` and `secure`. Please say which wording parents will understand best.
@@ -96,7 +114,7 @@ An earlier product brief used the labels "emerging, developing, demonstrated". T
 
 ## How a decision gets applied
 
-1. The developer edits `src/main/resources/curriculum/skill-map-v1.json` (the single source of truth) and regenerates `SKILL_MAP.md`. The lesson prompts live in `web/src/lib/letterAContent.ts` and `flutter_app/lib/features/lessons/data/letter_a_content.dart`.
+1. The developer edits `src/main/resources/curriculum/skill-map-v1.json` (the single source of truth) and regenerates `SKILL_MAP.md`. The lesson content lives in `web/src/lib/letters.ts` and `flutter_app/lib/features/lessons/data/letters.dart` (keep them identical).
 2. The curriculum `version` is raised, for example `1.0.0` for the first approved map. Apps compare versions.
 3. When the reviewer has signed off, change `reviewStatus` in the JSON from `DRAFT - pending qualified literacy specialist review` to the approved wording below, and remove the "draft" wording from the lesson content files.
 4. Keep the filled-in sign-off block in the repository next to this file.

@@ -76,8 +76,8 @@ export default function GrownUpsPage() {
           <DashboardSection title="Recommended next">
             <p className="m-0 text-xl font-bold">{rec.title}</p>
             <p className="m-0">{rec.reason}</p>
-            {rec.canStartLesson && (
-              <Button className="self-start" onClick={() => navigate('/lesson')}>
+            {rec.lessonId && (
+              <Button className="self-start" onClick={() => navigate(`/lesson/${rec.lessonId}`)}>
                 Start lesson
               </Button>
             )}

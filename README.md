@@ -2,7 +2,7 @@
 
 A structured English literacy app for children aged about 3-9, starting with South African English. Audio-first, short sessions, positive feedback, no advertising and no open chat.
 
-Status: the child app prototype (Milestone 1), the curriculum and backend (Milestone 2) and the connected Flutter app with a parent dashboard (Milestone 3) are built. Milestone 4 added password reset and connected the web app to the backend. Milestone 5 added email confirmation, several children per account, a data download, and encrypted local storage. See [docs/MILESTONE-1.md](docs/MILESTONE-1.md), [docs/MILESTONE-2.md](docs/MILESTONE-2.md), [docs/MILESTONE-3.md](docs/MILESTONE-3.md) and [docs/MILESTONE-4.md](docs/MILESTONE-4.md) and [docs/MILESTONE-5.md](docs/MILESTONE-5.md) for scope, decisions, assumptions and risks.
+Status: the child app prototype (Milestone 1), the curriculum and backend (Milestone 2) and the connected Flutter app with a parent dashboard (Milestone 3) are built. Milestone 4 added password reset and connected the web app to the backend. Milestone 5 added email confirmation, several children per account, a data download, and encrypted local storage. Milestone 6 added the first six letter lessons (a s t p i n) in both apps, and Milestone 7 the first reading (blending) lessons. See [docs/MILESTONE-1.md](docs/MILESTONE-1.md), [docs/MILESTONE-2.md](docs/MILESTONE-2.md), [docs/MILESTONE-3.md](docs/MILESTONE-3.md) and [docs/MILESTONE-4.md](docs/MILESTONE-4.md) [docs/MILESTONE-5.md](docs/MILESTONE-5.md) [docs/MILESTONE-6.md](docs/MILESTONE-6.md) and [docs/MILESTONE-7.md](docs/MILESTONE-7.md) for scope, decisions, assumptions and risks.
 
 ## Repository layout
 

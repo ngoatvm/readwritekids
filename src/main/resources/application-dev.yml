@@ -12,3 +12,9 @@ spring:
   datasource:
     # Local-only convenience. Create the database and role as described in the README.
     password: ${DATABASE_PASSWORD:readwrite-dev-only}
+
+app:
+  cors:
+    # 5173: web app (npm run dev). 5175: Flutter app in Chrome (flutter run -d chrome --web-port 5175).
+    # 5174 is left to the ServiceMarket Flutter app, which runs on the same machine.
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:5175}

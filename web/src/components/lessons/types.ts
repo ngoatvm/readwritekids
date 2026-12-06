@@ -1,3 +1,5 @@
+import type { LessonCues, LetterLesson } from '../../lib/letters';
+
 /** What a lesson step reports when the child finishes it. */
 export interface StepOutput {
   items: number;
@@ -6,6 +8,9 @@ export interface StepOutput {
 }
 
 export interface StepProps {
+  /** The letter being taught and everything the lesson says about it. */
+  lesson: LetterLesson;
+  cues: LessonCues;
   onDone: (result: StepOutput) => void;
 }
 

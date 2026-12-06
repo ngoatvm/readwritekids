@@ -1,12 +1,14 @@
 import React from 'react';
 
-type GlyphSize = 'sm' | 'md' | 'lg' | 'xl';
+type GlyphSize = 'sm' | 'md' | 'lg' | 'xl' | 'word';
 
 const sizeClasses: Record<GlyphSize, string> = {
   sm: 'h-[76px] w-[76px] text-4xl',
   md: 'h-[104px] w-[104px] text-6xl',
   lg: 'h-[150px] w-[150px] text-8xl',
   xl: 'h-[190px] w-[190px] text-7xl',
+  /** A short written word (up to three letters). */
+  word: 'h-[104px] w-[132px] text-5xl',
 };
 
 interface GlyphButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {

@@ -47,7 +47,7 @@ function App() {
               <Route path="/stickers" element={<RewardsPage />} />
               <Route path="/me" element={<ProfilePage />} />
             </Route>
-            <Route path="/lesson" element={<LessonPage />} />
+            <Route path="/lesson/:lessonId" element={<LessonPage />} />
             <Route path="/grown-ups" element={<GrownUpsPage />} />
 
             <Route path="*" element={<Navigate to="/" replace />} />

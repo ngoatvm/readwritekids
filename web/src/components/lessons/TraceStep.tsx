@@ -3,20 +3,19 @@ import { ProgressDots } from '../common/ProgressDots';
 import { PromptBubble } from '../common/PromptBubble';
 import { useLater } from '../../hooks/lessons/useLater';
 import { say } from '../../lib/audio';
-import { CUES } from '../../lib/letterAContent';
-import { LOWER_A, UPPER_A, strokeMatches, toPath, type Pt } from '../../lib/tracing';
+import { LETTER_FORMS, strokeMatches, toPath, type Pt } from '../../lib/tracing';
 import { StepFrame } from './StepFrame';
 import type { StepOutput, StepProps } from './types';
 
-const FORMS = [UPPER_A, LOWER_A];
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 /**
- * Step 5: trace uppercase then lowercase A with a finger.
+ * Step 5: trace the capital, then the small letter, with a finger.
  * Rule: after 2 missed attempts at a stroke, an animated dot shows the path and the
  * tolerance widens.
  */
-export const TraceStep: React.FC<StepProps> = ({ onDone }) => {
+export const TraceStep: React.FC<StepProps> = ({ lesson, cues, onDone }) => {
+  const FORMS = [LETTER_FORMS[lesson.upper], LETTER_FORMS[lesson.lower]];
   const [formIdx, setFormIdx] = useState(0);
   const [strokeIdx, setStrokeIdx] = useState(0);
   const [fails, setFails] = useState(0);
@@ -60,7 +59,7 @@ export const TraceStep: React.FC<StepProps> = ({ onDone }) => {
         setStrokeIdx(strokeIdx + 1);
         return;
       }
-      void say(CUES.traceDone);
+      void say(cues.traceDone);
       setStrokeIdx(form.strokes.length); // all strokes of this form done
       if (formIdx + 1 < FORMS.length) {
         later(() => {
@@ -77,7 +76,7 @@ export const TraceStep: React.FC<StepProps> = ({ onDone }) => {
       setFails(n);
       if (n === 2) {
         tally.current.hints++;
-        void say(CUES.traceHelp);
+        void say(cues.traceHelp);
       }
     }
   };
@@ -87,12 +86,12 @@ export const TraceStep: React.FC<StepProps> = ({ onDone }) => {
 
   return (
     <StepFrame>
-      <PromptBubble key={formIdx} cue={formIdx === 0 ? CUES.traceUpper : CUES.traceLower} />
+      <PromptBubble key={formIdx} cue={formIdx === 0 ? cues.traceUpper : cues.traceLower} />
       <svg
         ref={svg}
         viewBox="0 0 100 100"
         role="img"
-        aria-label={`Tracing area for ${form.id === 'A' ? 'capital A' : 'small a'}`}
+        aria-label={`Tracing area for ${formIdx === 0 ? `capital ${lesson.upper}` : `small ${lesson.lower}`}`}
         onPointerDown={down}
         onPointerMove={move}
         onPointerUp={up}

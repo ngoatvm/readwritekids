@@ -22,11 +22,11 @@ web/
 │   ├── components/
 │   │   ├── common/        # Button, ConfirmDialog, ParentGate, PromptBubble, GlyphButton, ...
 │   │   ├── layout/        # AppShell (tab bar), SessionGuard (one redirect rule, `lib/sessionRedirect`)
-│   │   └── lessons/       # LessonPlayer and the seven Letter A steps
+│   │   └── lessons/       # LessonPlayer, the seven letter steps, and reading/ (model, blend, find)
 │   ├── hooks/
-│   │   ├── learner/       # useLetterAStatus
+│   │   ├── learner/       # useLessonProgress
 │   │   └── lessons/       # useLater
-│   ├── lib/               # apiClient, tokenStorage, sync (outbox upload), sessionRedirect, adaptive, tracing, audio, ...
+│   ├── lib/               # lessons, letters, reading (lesson content), lessonProgress (unlock and next-lesson rules), adaptive, tracing, apiClient, sync, ...
 │   ├── pages/
 │   │   ├── auth/          # Login, Register, ForgotPassword, ResetPassword, VerifyEmail
 │   │   ├── parent/        # GrownUpsPage (dashboard, sync, consent, deletion)
@@ -65,3 +65,5 @@ npm test           # Vitest (no tests yet)
 - The child's cached profile and results are in localStorage (`learner-storage`), encrypted with a non-extractable key held in IndexedDB. Tokens are in `auth-tokens`. See `docs/SECURITY_AND_PRIVACY.md` for the trade-off.
 - Password reset links open `/reset-password?token=...` and email confirmation links open `/verify-email?token=...` in this app.
 - Several children per account: the picker is on the Me tab (when there is more than one child) and in the grown-ups area, where a child can also be added.
+- Lessons: six letters (a s t p i n) at `/lesson/:lessonId`. Content is in `lib/letters.ts` and the tracing shapes in `lib/tracing.ts`. Both must match the Flutter app's `letters.dart` and `tracing.dart` exactly (see `.kiro/steering/web-flutter-parity.md`).
+- Reading: two blending lessons (`read-vc`, `read-cvc-1`) after the letters, content in `lib/reading.ts`, must match the Flutter app's `reading.dart`.

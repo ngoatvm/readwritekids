@@ -181,6 +181,373 @@
         "maxHints": 2,
         "note": "Per skill, in one session. Listening-only steps give no evidence."
       }
+    },
+    {
+      "id": "letter-s",
+      "title": "Letter Ss",
+      "status": "prototype",
+      "objective": "Recognises capital S and small s, knows the letter makes the sound /s/ (as in sun), and forms both letters.",
+      "prerequisites": [
+        "letter-a"
+      ],
+      "exampleWord": {
+        "word": "sun",
+        "initialSound": "/s/"
+      },
+      "steps": [
+        {
+          "id": "welcome",
+          "evidenceSkills": []
+        },
+        {
+          "id": "meet",
+          "evidenceSkills": []
+        },
+        {
+          "id": "hear",
+          "evidenceSkills": []
+        },
+        {
+          "id": "identify",
+          "evidenceSkills": [
+            "letter-recognition-S"
+          ]
+        },
+        {
+          "id": "trace",
+          "evidenceSkills": [
+            "letter-formation-S"
+          ]
+        },
+        {
+          "id": "word",
+          "evidenceSkills": [
+            "letter-sound-s"
+          ]
+        },
+        {
+          "id": "play",
+          "evidenceSkills": [
+            "letter-recognition-S"
+          ]
+        }
+      ],
+      "completionCriteria": {
+        "minAccuracy": 0.8,
+        "maxHints": 2,
+        "note": "Per skill, in one session. Listening-only steps give no evidence."
+      }
+    },
+    {
+      "id": "letter-t",
+      "title": "Letter Tt",
+      "status": "prototype",
+      "objective": "Recognises capital T and small t, knows the letter makes the sound /t/ (as in tiger), and forms both letters.",
+      "prerequisites": [
+        "letter-s"
+      ],
+      "exampleWord": {
+        "word": "tiger",
+        "initialSound": "/t/"
+      },
+      "steps": [
+        {
+          "id": "welcome",
+          "evidenceSkills": []
+        },
+        {
+          "id": "meet",
+          "evidenceSkills": []
+        },
+        {
+          "id": "hear",
+          "evidenceSkills": []
+        },
+        {
+          "id": "identify",
+          "evidenceSkills": [
+            "letter-recognition-T"
+          ]
+        },
+        {
+          "id": "trace",
+          "evidenceSkills": [
+            "letter-formation-T"
+          ]
+        },
+        {
+          "id": "word",
+          "evidenceSkills": [
+            "letter-sound-t"
+          ]
+        },
+        {
+          "id": "play",
+          "evidenceSkills": [
+            "letter-recognition-T"
+          ]
+        }
+      ],
+      "completionCriteria": {
+        "minAccuracy": 0.8,
+        "maxHints": 2,
+        "note": "Per skill, in one session. Listening-only steps give no evidence."
+      }
+    },
+    {
+      "id": "letter-p",
+      "title": "Letter Pp",
+      "status": "prototype",
+      "objective": "Recognises capital P and small p, knows the letter makes the sound /p/ (as in pig), and forms both letters.",
+      "prerequisites": [
+        "letter-t"
+      ],
+      "exampleWord": {
+        "word": "pig",
+        "initialSound": "/p/"
+      },
+      "steps": [
+        {
+          "id": "welcome",
+          "evidenceSkills": []
+        },
+        {
+          "id": "meet",
+          "evidenceSkills": []
+        },
+        {
+          "id": "hear",
+          "evidenceSkills": []
+        },
+        {
+          "id": "identify",
+          "evidenceSkills": [
+            "letter-recognition-P"
+          ]
+        },
+        {
+          "id": "trace",
+          "evidenceSkills": [
+            "letter-formation-P"
+          ]
+        },
+        {
+          "id": "word",
+          "evidenceSkills": [
+            "letter-sound-p"
+          ]
+        },
+        {
+          "id": "play",
+          "evidenceSkills": [
+            "letter-recognition-P"
+          ]
+        }
+      ],
+      "completionCriteria": {
+        "minAccuracy": 0.8,
+        "maxHints": 2,
+        "note": "Per skill, in one session. Listening-only steps give no evidence."
+      }
+    },
+    {
+      "id": "letter-i",
+      "title": "Letter Ii",
+      "status": "prototype",
+      "objective": "Recognises capital I and small i, knows the letter makes the sound /ɪ/ (as in insect), and forms both letters.",
+      "prerequisites": [
+        "letter-p"
+      ],
+      "exampleWord": {
+        "word": "insect",
+        "initialSound": "/ɪ/"
+      },
+      "steps": [
+        {
+          "id": "welcome",
+          "evidenceSkills": []
+        },
+        {
+          "id": "meet",
+          "evidenceSkills": []
+        },
+        {
+          "id": "hear",
+          "evidenceSkills": []
+        },
+        {
+          "id": "identify",
+          "evidenceSkills": [
+            "letter-recognition-I"
+          ]
+        },
+        {
+          "id": "trace",
+          "evidenceSkills": [
+            "letter-formation-I"
+          ]
+        },
+        {
+          "id": "word",
+          "evidenceSkills": [
+            "letter-sound-i"
+          ]
+        },
+        {
+          "id": "play",
+          "evidenceSkills": [
+            "letter-recognition-I"
+          ]
+        }
+      ],
+      "completionCriteria": {
+        "minAccuracy": 0.8,
+        "maxHints": 2,
+        "note": "Per skill, in one session. Listening-only steps give no evidence."
+      }
+    },
+    {
+      "id": "letter-n",
+      "title": "Letter Nn",
+      "status": "prototype",
+      "objective": "Recognises capital N and small n, knows the letter makes the sound /n/ (as in nose), and forms both letters.",
+      "prerequisites": [
+        "letter-i"
+      ],
+      "exampleWord": {
+        "word": "nose",
+        "initialSound": "/n/"
+      },
+      "steps": [
+        {
+          "id": "welcome",
+          "evidenceSkills": []
+        },
+        {
+          "id": "meet",
+          "evidenceSkills": []
+        },
+        {
+          "id": "hear",
+          "evidenceSkills": []
+        },
+        {
+          "id": "identify",
+          "evidenceSkills": [
+            "letter-recognition-N"
+          ]
+        },
+        {
+          "id": "trace",
+          "evidenceSkills": [
+            "letter-formation-N"
+          ]
+        },
+        {
+          "id": "word",
+          "evidenceSkills": [
+            "letter-sound-n"
+          ]
+        },
+        {
+          "id": "play",
+          "evidenceSkills": [
+            "letter-recognition-N"
+          ]
+        }
+      ],
+      "completionCriteria": {
+        "minAccuracy": 0.8,
+        "maxHints": 2,
+        "note": "Per skill, in one session. Listening-only steps give no evidence."
+      }
+    },
+    {
+      "id": "read-vc",
+      "title": "Reading: two-sound words",
+      "status": "prototype",
+      "objective": "Blends two sounds to read words such as at, in and it, using only letters already taught.",
+      "prerequisites": [
+        "letter-n"
+      ],
+      "words": [
+        "at",
+        "in",
+        "it",
+        "an",
+        "is",
+        "as"
+      ],
+      "steps": [
+        {
+          "id": "welcome",
+          "evidenceSkills": []
+        },
+        {
+          "id": "model",
+          "evidenceSkills": []
+        },
+        {
+          "id": "find",
+          "evidenceSkills": [
+            "bd-blend-vc"
+          ]
+        }
+      ],
+      "completionCriteria": {
+        "minAccuracy": 0.8,
+        "maxHints": 2,
+        "note": "Per skill, in one session. Listening-only steps give no evidence."
+      }
+    },
+    {
+      "id": "read-cvc-1",
+      "title": "Reading: three-sound words",
+      "status": "prototype",
+      "objective": "Blends three sounds to read words such as sat, pin and tap, using only letters a, s, t, p, i and n.",
+      "prerequisites": [
+        "read-vc"
+      ],
+      "words": [
+        "sat",
+        "pin",
+        "tap",
+        "pan",
+        "nap",
+        "sit",
+        "tin",
+        "pat",
+        "nip",
+        "pit",
+        "tan"
+      ],
+      "steps": [
+        {
+          "id": "welcome",
+          "evidenceSkills": []
+        },
+        {
+          "id": "model",
+          "evidenceSkills": []
+        },
+        {
+          "id": "blend",
+          "evidenceSkills": [
+            "bd-blend-cvc-1"
+          ]
+        },
+        {
+          "id": "find",
+          "evidenceSkills": [
+            "bd-blend-cvc-1"
+          ]
+        }
+      ],
+      "completionCriteria": {
+        "minAccuracy": 0.8,
+        "maxHints": 2,
+        "note": "Per skill, in one session. Listening-only steps give no evidence."
+      }
     }
   ],
   "skills": [
@@ -410,7 +777,7 @@
         "letter-recognition-A"
       ],
       "ageBand": "3-4",
-      "status": "planned",
+      "status": "prototype",
       "set": 1,
       "grapheme": "s"
     },
@@ -425,7 +792,7 @@
         "letter-sound-a"
       ],
       "ageBand": "3-4",
-      "status": "planned",
+      "status": "prototype",
       "set": 1,
       "grapheme": "s",
       "phoneme": "/s/"
@@ -441,7 +808,7 @@
         "hw-pencil-grip"
       ],
       "ageBand": "3-4",
-      "status": "planned",
+      "status": "prototype",
       "set": 1,
       "grapheme": "s"
     },
@@ -455,7 +822,7 @@
         "letter-recognition-S"
       ],
       "ageBand": "3-4",
-      "status": "planned",
+      "status": "prototype",
       "set": 1,
       "grapheme": "t"
     },
@@ -470,7 +837,7 @@
         "letter-sound-s"
       ],
       "ageBand": "3-4",
-      "status": "planned",
+      "status": "prototype",
       "set": 1,
       "grapheme": "t",
       "phoneme": "/t/"
@@ -486,7 +853,7 @@
         "hw-pencil-grip"
       ],
       "ageBand": "3-4",
-      "status": "planned",
+      "status": "prototype",
       "set": 1,
       "grapheme": "t"
     },
@@ -500,7 +867,7 @@
         "letter-recognition-T"
       ],
       "ageBand": "3-4",
-      "status": "planned",
+      "status": "prototype",
       "set": 1,
       "grapheme": "p"
     },
@@ -515,7 +882,7 @@
         "letter-sound-t"
       ],
       "ageBand": "3-4",
-      "status": "planned",
+      "status": "prototype",
       "set": 1,
       "grapheme": "p",
       "phoneme": "/p/"
@@ -531,7 +898,7 @@
         "hw-pencil-grip"
       ],
       "ageBand": "3-4",
-      "status": "planned",
+      "status": "prototype",
       "set": 1,
       "grapheme": "p"
     },
@@ -545,7 +912,7 @@
         "letter-recognition-P"
       ],
       "ageBand": "3-4",
-      "status": "planned",
+      "status": "prototype",
       "set": 1,
       "grapheme": "i"
     },
@@ -560,7 +927,7 @@
         "letter-sound-p"
       ],
       "ageBand": "3-4",
-      "status": "planned",
+      "status": "prototype",
       "set": 1,
       "grapheme": "i",
       "phoneme": "/ɪ/"
@@ -576,7 +943,7 @@
         "hw-pencil-grip"
       ],
       "ageBand": "3-4",
-      "status": "planned",
+      "status": "prototype",
       "set": 1,
       "grapheme": "i"
     },
@@ -590,7 +957,7 @@
         "letter-recognition-I"
       ],
       "ageBand": "3-4",
-      "status": "planned",
+      "status": "prototype",
       "set": 1,
       "grapheme": "n"
     },
@@ -605,7 +972,7 @@
         "letter-sound-i"
       ],
       "ageBand": "3-4",
-      "status": "planned",
+      "status": "prototype",
       "set": 1,
       "grapheme": "n",
       "phoneme": "/n/"
@@ -621,7 +988,7 @@
         "hw-pencil-grip"
       ],
       "ageBand": "3-4",
-      "status": "planned",
+      "status": "prototype",
       "set": 1,
       "grapheme": "n"
     },
@@ -1496,7 +1863,7 @@
         "pc-direction"
       ],
       "ageBand": "5-6",
-      "status": "planned",
+      "status": "prototype",
       "decodableWords": [
         "at",
         "as",
@@ -1525,7 +1892,7 @@
         "letter-sound-p"
       ],
       "ageBand": "5-6",
-      "status": "planned",
+      "status": "prototype",
       "decodableWords": [
         "sat",
         "sit",

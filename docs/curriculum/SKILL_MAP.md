@@ -237,21 +237,43 @@ Fluency, comprehension and writing across longer texts. (4 skills)
 | `co-main-idea` Say what a text is mostly about | Comprehension | `co-inference` | 7-9 |
 | `wr-short-text` Write a short text | Writing and sentences | `wr-sequence-sentences`, `sp-split-and-alt` | 7-9 |
 
-## Lesson: Letter Aa (prototype)
+## Lessons: letter set 1 (prototype)
 
-Recognises capital A and small a, knows the letter makes the sound /æ/ (as in apple), and forms both letters.
+Six letter lessons, taught in this order: **a, s, t, p, i, n**. Each lesson unlocks once the one before it has been practised at least once. Every lesson has the same seven steps, and the steps give evidence for that letter's three skills:
 
 | Step | Skills evidenced |
 |---|---|
-| welcome | none (listening only) |
-| meet | none (listening only) |
-| hear | none (listening only) |
-| identify | `letter-recognition-A` |
-| trace | `letter-formation-A` |
-| word | `letter-sound-a` |
-| play | `letter-recognition-A` |
+| welcome, meet, hear | none (listening only) |
+| identify | `letter-recognition-X` |
+| trace | `letter-formation-X` (capital, then small) |
+| word | `letter-sound-x` |
+| play | `letter-recognition-X` |
 
-Example word: **apple**, initial sound /æ/. Used only for a picture-sound task. No word building.
+| Lesson | Sound | Example word (picture) | Other pictures in the word step |
+|---|---|---|---|
+| `letter-a` Letter Aa | /æ/ | apple 🍎 | balloon 🎈, sun ☀️ |
+| `letter-s` Letter Ss | /s/ | sun ☀️ | cat 🐱, moon 🌙 |
+| `letter-t` Letter Tt | /t/ | tiger 🐯 | fish 🐟, moon 🌙 |
+| `letter-p` Letter Pp | /p/ | pig 🐷 | cat 🐱, sun ☀️ |
+| `letter-i` Letter Ii | /ɪ/ | insect 🐛 | dog 🐶, moon 🌙 |
+| `letter-n` Letter Nn | /n/ | nose 👃 | fish 🐟, hat 🎩 |
+
+The example word is used only for a picture-sound task. No word building. The words, pictures, look-alike letters and stroke order are drafts for review. They live in `web/src/lib/letters.ts` and `flutter_app/lib/features/lessons/data/letters.dart`, which must match.
+
+## Lessons: first reading (prototype)
+
+Two blending lessons follow the letters and unlock in the same way. They use only a, s, t, p, i and n, and every word is on the skill's decodable list above.
+
+| Lesson | Skill | Steps (evidence) | Words |
+|---|---|---|---|
+| `read-vc` Reading two-sound words | `bd-blend-vc` | welcome, model, find (`bd-blend-vc`) | Model: at, in. Find: at, in, it, an (choices also use is, as) |
+| `read-cvc-1` Reading three-sound words | `bd-blend-cvc-1` | welcome, model, blend (`bd-blend-cvc-1`), find (`bd-blend-cvc-1`) | Model: sat, pin. Blend (pictures): tap 🚰, pin 📌, pan 🍳, nap 😴. Find: sit, tin, pat, nip (choices also use sat, pit, pin, tan, tap, nap) |
+
+- **Model:** Ollie says each sound, then the word ("s - a - t ... sat!"). Listening only.
+- **Blend:** the child taps each letter to hear its sound, then picks the matching picture from three. After two wrong pictures, Ollie says the word and the right picture glows (a hint).
+- **Find:** Ollie says a word and the child picks it from three written words. "Hear it again" is free. After two wrong picks the right word glows (a hint).
+
+Content lives in `web/src/lib/reading.ts` and `flutter_app/lib/features/lessons/data/reading.dart`, which must match.
 
 ## Questions for the literacy specialist
 

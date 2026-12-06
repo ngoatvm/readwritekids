@@ -1,11 +1,18 @@
-import { dueForReview, needsPractice, type DashboardData, type DashboardSkill } from './dashboard';
+import { needsPractice, type DashboardData, type DashboardSkill } from './dashboard';
+import { lessonProgress, nextLesson, type SkillView } from './lessonProgress';
+import { lessonName } from './lessons';
 
-/** A plain-language next step for the caregiver, with the reason. Rule-based and explainable. */
+/**
+ * A plain-language next step for the caregiver, with the reason. Rule-based and explainable,
+ * and the same rule the child's Home screen uses (lib/lessonProgress).
+ *
+ * KEEP IN SYNC with flutter_app/lib/features/parent/application/recommendation.dart.
+ */
 export interface Recommendation {
   title: string;
   reason: string;
-  /** True when the Letter A lesson is the thing to do next. */
-  canStartLesson: boolean;
+  /** The lesson to start, or null when nothing needs doing right now. */
+  lessonId: string | null;
 }
 
 const list = (skills: DashboardSkill[]) =>
@@ -14,54 +21,68 @@ const list = (skills: DashboardSkill[]) =>
     .map((s) => s.title.toLowerCase())
     .join(', ');
 
-/**
- * Only Letter A exists today. When more lessons arrive, this picks the next unfinished one.
- * Rules, in order: no lessons yet, skills due for spaced review, skills still developing, going well.
- */
+function views(d: DashboardData): Record<string, SkillView> {
+  return Object.fromEntries(d.skills.map((s) => [s.skillId, { level: s.level, due: s.reviewDue }]));
+}
+
+const START_REASON = {
+  first: 'A short first lesson: meet the letter, hear its sound, and learn to write it.',
+  letter: 'The next letter. A short lesson: meet the letter, hear its sound, and learn to write it.',
+  reading: 'The next step: putting letter sounds together to read short words, using only letters already learned.',
+};
+
 export function recommendNext(d: DashboardData): Recommendation {
-  if (d.attemptCount === 0) {
-    return {
-      title: 'Start Letter A',
-      reason: 'A short first lesson: meet the letter, hear its sound, and learn to write it.',
-      canStartLesson: true,
-    };
+  const progress = lessonProgress(views(d));
+  const n = nextLesson(progress);
+  const p = progress.find((x) => x.lesson.id === n.lesson.id)!;
+  const name = lessonName(n.lesson);
+  const of = (ids: string[]) => d.skills.filter((s) => ids.includes(s.skillId));
+  switch (n.kind) {
+    case 'practise':
+      return {
+        title: `Practise ${name} again`,
+        reason: `Time for a quick review so it sticks: ${list(of(p.dueSkills))}.`,
+        lessonId: n.lesson.id,
+      };
+    case 'start':
+      return {
+        title: `Start ${name}`,
+        reason: n.first ? START_REASON.first : START_REASON[n.lesson.kind],
+        lessonId: n.lesson.id,
+      };
+    case 'repeat':
+      return {
+        title: `Repeat ${name} with a little help`,
+        reason: `More practice will help with: ${list(of(p.developingSkills))}.`,
+        lessonId: n.lesson.id,
+      };
+    default:
+      return {
+        title: 'Everything so far is going well',
+        reason: 'No practice needed right now. More lessons are coming soon.',
+        lessonId: null,
+      };
   }
-  const due = dueForReview(d);
-  if (due.length > 0) {
-    return {
-      title: 'Practise Letter A again',
-      reason: `Time for a quick review so it sticks: ${list(due)}.`,
-      canStartLesson: true,
-    };
-  }
-  const practise = needsPractice(d);
-  if (practise.length > 0) {
-    return {
-      title: 'Repeat Letter A with a little help',
-      reason: `More practice will help with: ${list(practise)}.`,
-      canStartLesson: true,
-    };
-  }
-  return {
-    title: 'Letter A is going well',
-    reason: 'No practice needed right now. More letters are coming soon.',
-    canStartLesson: false,
-  };
 }
 
 /** Offline things to try at home. Practical and short, tied to what needs practice. */
 export function homePracticeTips(d: DashboardData): string[] {
   const strands = new Set(needsPractice(d).map((s) => s.strand));
   const first = d.attemptCount === 0;
+  const next = nextLesson(lessonProgress(views(d))).lesson;
+  const sound = next.kind === 'letter' ? next.lower : 'a';
   const tips: string[] = [];
   if (strands.has('alphabet-knowledge') || first) {
     tips.push('Look for the letter on signs, packaging and books. Point to it and say its name together.');
   }
   if (strands.has('letter-sounds') || first) {
-    tips.push('Play "I spy" with the letter\'s sound: "I spy something that starts with a, a, a."');
+    tips.push(`Play "I spy" with the letter's sound: "I spy something that starts with ${sound}, ${sound}, ${sound}."`);
   }
   if (strands.has('handwriting') || first) {
     tips.push("Write the letter big with a finger in sand, flour or on your child's back. Start at the top.");
+  }
+  if (strands.has('blending-decoding') || next.kind === 'reading') {
+    tips.push('Say the sounds of a short word slowly, like s-a-t, and ask your child to say the whole word.');
   }
   tips.push('Read a picture book together for ten minutes and talk about the pictures.');
   return tips;

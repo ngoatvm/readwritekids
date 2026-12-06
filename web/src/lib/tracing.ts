@@ -45,23 +45,34 @@ function arc(cx: number, cy: number, r: number, fromDeg: number, toDeg: number, 
   return out;
 }
 
-// Coordinates in a 100x100 box. Single-storey lowercase a (circle + stem), as taught in SA schools.
-export const UPPER_A: LetterForm = {
-  id: 'A',
-  strokes: [
-    { pts: [{ x: 50, y: 12 }, { x: 15, y: 88 }] },
-    { pts: [{ x: 50, y: 12 }, { x: 85, y: 88 }] },
-    { pts: [{ x: 31, y: 62 }, { x: 69, y: 62 }] },
-  ],
+const line = (x1: number, y1: number, x2: number, y2: number): Stroke => ({ pts: [{ x: x1, y: y1 }, { x: x2, y: y2 }] });
+const pts = (...xy: number[]): Pt[] => xy.flatMap((v, i) => (i % 2 === 0 ? [{ x: v, y: xy[i + 1] }] : []));
+
+/**
+ * Letter shapes, keyed by the letter. Coordinates in a 100x100 box; small letters sit on the
+ * same baseline as a (y 81-88) and p drops below it. Every shape here has an identical copy in
+ * flutter_app/lib/features/lessons/application/tracing.dart.
+ * Stroke order and starting points are a draft for literacy specialist review.
+ */
+export const LETTER_FORMS: Record<string, LetterForm> = {
+  A: { id: 'A', strokes: [line(50, 12, 15, 88), line(50, 12, 85, 88), line(31, 62, 69, 62)] },
+  // Single-storey lowercase a (circle + stem), as taught in SA schools.
+  a: { id: 'a', strokes: [{ pts: arc(45, 55, 26, 45, 405) }, line(71, 29, 71, 81)] },
+  // S: round anticlockwise over the top to the middle, then clockwise to the bottom.
+  S: { id: 'S', strokes: [{ pts: [...arc(50, 31, 19, 30, 270), ...arc(50, 69, 19, 90, -150)] }] },
+  s: { id: 's', strokes: [{ pts: [...arc(50, 47, 11, 30, 270), ...arc(50, 69, 11, 90, -150)] }] },
+  T: { id: 'T', strokes: [line(50, 12, 50, 88), line(20, 12, 80, 12)] },
+  t: { id: 't', strokes: [{ pts: pts(45, 14, 45, 78, 48, 85, 55, 88, 63, 86) }, line(30, 36, 62, 36)] },
+  P: { id: 'P', strokes: [line(28, 12, 28, 88), { pts: [{ x: 28, y: 12 }, ...arc(52, 32, 20, 90, -90), { x: 28, y: 52 }] }] },
+  p: { id: 'p', strokes: [line(32, 30, 32, 96), { pts: arc(50, 52, 20, 180, -180) }] },
+  I: { id: 'I', strokes: [line(50, 12, 50, 88), line(30, 12, 70, 12), line(30, 88, 70, 88)] },
+  i: { id: 'i', strokes: [line(50, 40, 50, 82), line(50, 20, 50, 27)] },
+  N: { id: 'N', strokes: [line(24, 12, 24, 88), line(24, 12, 76, 88), line(76, 88, 76, 12)] },
+  n: { id: 'n', strokes: [line(32, 36, 32, 82), { pts: pts(32, 52, 36, 42, 44, 37, 54, 36, 62, 39, 67, 46, 68, 55, 68, 82) }] },
 };
 
-export const LOWER_A: LetterForm = {
-  id: 'a',
-  strokes: [
-    { pts: arc(45, 55, 26, 45, 405) }, // anticlockwise circle from top right
-    { pts: [{ x: 71, y: 29 }, { x: 71, y: 81 }] }, // stem
-  ],
-};
+export const UPPER_A = LETTER_FORMS.A;
+export const LOWER_A = LETTER_FORMS.a;
 
 export function toPath(pts: Pt[]): string {
   return pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');

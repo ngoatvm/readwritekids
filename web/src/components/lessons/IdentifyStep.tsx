@@ -4,28 +4,24 @@ import { ProgressDots } from '../common/ProgressDots';
 import { PromptBubble } from '../common/PromptBubble';
 import { useLater } from '../../hooks/lessons/useLater';
 import { say } from '../../lib/audio';
-import { CUES } from '../../lib/letterAContent';
 import { StepFrame } from './StepFrame';
 import { shuffle, type StepOutput, type StepProps } from './types';
 
-const ROUNDS = [
-  { target: 'A', opts: ['A', 'O', 'T'], cue: CUES.identifyA },
-  { target: 'a', opts: ['o', 'a', 't'], cue: CUES.identifya },
-  { target: 'A', opts: ['M', 'L', 'A'], cue: CUES.identifyA },
-];
 
 /**
  * Step 4: identify the letter.
  * Rules: after 2 errors in a round the answer glows (a hint); after 3 the round drops to
  * two choices. Errors never cost the child anything.
  */
-export const IdentifyStep: React.FC<StepProps> = ({ onDone }) => {
+export const IdentifyStep: React.FC<StepProps> = ({ lesson, cues, onDone }) => {
+  const rounds = lesson.identifyRounds;
   const [round, setRound] = useState(0);
   const [roundErrors, setRoundErrors] = useState(0);
   const [ok, setOk] = useState(false);
   const tally = useRef<StepOutput>({ items: 0, errors: 0, hints: 0 });
   const later = useLater();
-  const r = ROUNDS[round];
+  const r = rounds[round];
+  const cue = r.target === lesson.upper ? cues.identifyUpper : cues.identifyLower;
 
   const hint = roundErrors >= 2;
   const simplified = roundErrors >= 3;
@@ -39,11 +35,11 @@ export const IdentifyStep: React.FC<StepProps> = ({ onDone }) => {
     if (o === r.target) {
       tally.current.items++;
       setOk(true);
-      void say(CUES.good);
+      void say(cues.good);
       later(() => {
         setOk(false);
         setRoundErrors(0);
-        if (round + 1 >= ROUNDS.length) onDone(tally.current);
+        if (round + 1 >= rounds.length) onDone(tally.current);
         else setRound(round + 1);
       }, 1100);
     } else {
@@ -52,16 +48,16 @@ export const IdentifyStep: React.FC<StepProps> = ({ onDone }) => {
       setRoundErrors(n);
       if (n === 2) {
         tally.current.hints++;
-        void say(CUES.identifyHint);
+        void say(cues.identifyHint);
       } else {
-        void say(CUES.tryAgain);
+        void say(cues.tryAgain);
       }
     }
   };
 
   return (
     <StepFrame>
-      <PromptBubble key={round} cue={r.cue} />
+      <PromptBubble key={round} cue={cue} />
       <div className="flex flex-wrap justify-center gap-3.5" role="group" aria-label="Choose a letter">
         {display.map((o) => (
           <GlyphButton
@@ -75,7 +71,7 @@ export const IdentifyStep: React.FC<StepProps> = ({ onDone }) => {
           </GlyphButton>
         ))}
       </div>
-      <ProgressDots total={ROUNDS.length} at={round} />
+      <ProgressDots total={rounds.length} at={round} />
     </StepFrame>
   );
 };
